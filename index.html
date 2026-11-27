@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>znohub · Похідні в грі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@400;700;800&family=Comfortaa:wght@500;700&family=Russo+One&family=Oswald:wght@400;500&family=Pixelify+Sans:wght@400;600&family=Rubik+Glitch&family=IBM+Plex+Mono:wght@400;600&family=Cormorant+SC:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ffffff; --bg-img:linear-gradient(180deg,#ffffff 0%,#EEF5FF 100%);
+  --fg:#0f1530; --muted:#5f6b8a; --logo:#000;
+  --card:#ffffff; --line:#dbe6f7;
+  --accent:#0475F3; --accent-fg:#fff;
+  --opt:#E6F2FF; --opt-hover:#d5e8fe; --opt-fg:#0f1530;
+  --ok:#14915a; --ok-bg:#e1f5ea; --bad:#d23b3b; --bad-bg:#fde7e7;
+  --head:"Google Sans Flex","Manrope",system-ui,sans-serif;
+  --body:"Google Sans Flex","Manrope",system-ui,sans-serif;
+  --math:"PT Serif",Georgia,serif;
+  --radius:20px; --opt-radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1022; --bg-img:linear-gradient(180deg,#0c1022 0%,#101a3a 100%);
+    --fg:#eef2ff; --muted:#98a3c7; --logo:#fff;
+    --card:#141a33; --line:#253055;
+    --accent:#3d95ff; --accent-fg:#fff;
+    --opt:#1a2447; --opt-hover:#22305c; --opt-fg:#eef2ff;
+    --ok:#4fd28d; --ok-bg:#12301f; --bad:#ff7a7a; --bad-bg:#3a161b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1022; --bg-img:linear-gradient(180deg,#0c1022 0%,#101a3a 100%);
+  --fg:#eef2ff; --muted:#98a3c7; --logo:#fff;
+  --card:#141a33; --line:#253055;
+  --accent:#3d95ff; --accent-fg:#fff;
+  --opt:#1a2447; --opt-hover:#22305c; --opt-fg:#eef2ff;
+  --ok:#4fd28d; --ok-bg:#12301f; --bad:#ff7a7a; --bad-bg:#3a161b;
+  color-scheme:dark;
+}
+
+/* ===== Game worlds ===== */
+body[data-game="sims"]{
+  --bg:#dff4fb; --bg-img:radial-gradient(circle at 12% 0%,#f4fbe9 0%,transparent 50%),linear-gradient(170deg,#d9f1fb 0%,#e9f8e4 100%);
+  --fg:#1d3a4a; --muted:#5a7c8c; --logo:#1d3a4a; --card:rgba(255,255,255,.88); --line:#c9e7f1;
+  --accent:#2fa84f; --accent-fg:#fff; --opt:#eef9fd; --opt-hover:#dcf1f9; --opt-fg:#1d3a4a;
+  --ok:#239043; --ok-bg:#e2f6e5; --bad:#d4483f; --bad-bg:#fde8e6;
+  --head:"Comfortaa",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  --radius:32px; --opt-radius:22px; color-scheme:light;
+}
+body[data-game="gta"]{
+  --bg:#140c20; --bg-img:linear-gradient(180deg,#140c20 0%,#2e1238 40%,#6e2640 75%,#d0683a 100%);
+  --fg:#fff4ea; --muted:#d2b4c2; --logo:#fff; --card:rgba(14,8,22,.72); --line:rgba(255,61,139,.28);
+  --accent:#ff3d8b; --accent-fg:#fff; --opt:rgba(255,255,255,.06); --opt-hover:rgba(255,61,139,.2); --opt-fg:#fff4ea;
+  --ok:#6dff9d; --ok-bg:rgba(60,200,110,.14); --bad:#ff6b6b; --bad-bg:rgba(255,80,80,.14);
+  --head:"Russo One",Impact,sans-serif; --body:"Oswald","Arial Narrow",sans-serif;
+  --radius:6px; --opt-radius:4px; color-scheme:dark;
+}
+body[data-game="minecraft"]{
+  --bg:#5b3d22;
+  --bg-img:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 16px,transparent 16px 32px),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 16px,transparent 16px 32px),linear-gradient(#6b4a2b,#4f3420);
+  --fg:#1f1f1f; --muted:#4a4a4a; --logo:#fff; --card:#c6c6c6; --line:#555;
+  --accent:#5aa02c; --accent-fg:#fff; --opt:#8b8b8b; --opt-hover:#a0a7c9; --opt-fg:#fff;
+  --ok:#1e7b10; --ok-bg:#b7e39a; --bad:#a1170e; --bad-bg:#f0b2a8;
+  --head:"Pixelify Sans",monospace; --body:"Pixelify Sans",monospace;
+  --radius:0; --opt-radius:0; color-scheme:light;
+}
+body[data-game="fnaf"]{
+  --bg:#060505;
+  --bg-img:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 20%,#1c1515 0%,#060505 70%);
+  --fg:#dcd6cd; --muted:#8a837a; --logo:#dcd6cd; --card:rgba(12,11,11,.85); --line:#2c2626;
+  --accent:#c8102e; --accent-fg:#fff; --opt:#141212; --opt-hover:#231a1a; --opt-fg:#dcd6cd;
+  --ok:#7dd87d; --ok-bg:#112511; --bad:#ff4d4d; --bad-bg:#2a0d0d;
+  --head:"Rubik Glitch",system-ui,sans-serif; --body:"IBM Plex Mono",ui-monospace,monospace;
+  --radius:3px; --opt-radius:2px; color-scheme:dark;
+}
+body[data-game="dota"]{
+  --bg:#0b0f14;
+  --bg-img:radial-gradient(circle at 0% 100%,rgba(70,140,60,.26) 0%,transparent 45%),radial-gradient(circle at 100% 0%,rgba(170,40,30,.28) 0%,transparent 45%),linear-gradient(#0d1218,#0a0d12);
+  --fg:#ece0c4; --muted:#a8997a; --logo:#ece0c4; --card:rgba(20,26,34,.85); --line:#5e4a24;
+  --accent:#d4a73a; --accent-fg:#1a1205; --opt:#1b222c; --opt-hover:#262f3c; --opt-fg:#ece0c4;
+  --ok:#8fd16a; --ok-bg:#1b2a16; --bad:#e7624f; --bad-bg:#2e1612;
+  --head:"Cormorant SC",Georgia,serif; --body:"PT Serif",Georgia,serif;
+  --radius:8px; --opt-radius:5px; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;
+  background:var(--bg-img);background-color:var(--bg);background-attachment:fixed;
+  color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit}
+
+/* ===== Layout widths: phone → tablet → laptop ===== */
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== znohub logo ===== */
+.top{display:flex;align-items:center;justify-content:space-between;padding-top:clamp(16px,3vw,28px)}
+.zh-home{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--logo);display:flex}
+.zh-home:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.zh-logo{height:clamp(18px,2.2vw,22px);width:auto;display:block}
+body[data-game="minecraft"] .zh-logo{filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+body[data-game="gta"] .zh-logo{filter:drop-shadow(2px 2px 0 #000)}
+.top-exit{background:none;border:0;cursor:pointer;color:var(--logo);opacity:.75;font-size:14px;padding:8px 0}
+.top-exit:hover{opacity:1}
+.top-exit:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+main{padding-top:clamp(22px,5vw,52px);padding-bottom:56px}
+.screen{display:none}
+.screen.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on,.after.on{animation:none}.game-card,.game-card .scene-svg{transition:none}}
+
+.scene-svg,.item-svg{display:block;width:100%;height:100%}
+
+/* ===== Menu ===== */
+.menu-head{margin-bottom:clamp(24px,4vw,40px)}
+.menu-title{font-family:var(--head);font-weight:700;font-size:clamp(34px,6.4vw,60px);line-height:1.02;letter-spacing:-.025em;margin:0 0 12px}
+.menu-sub{color:var(--muted);margin:0;max-width:40ch}
+.games{display:grid;grid-template-columns:1fr;gap:12px}
+.game-card{position:relative;border:0;padding:0;cursor:pointer;overflow:hidden;display:block;height:150px;text-align:left;isolation:isolate}
+.game-card .gc-art{position:absolute;inset:0;z-index:-1}
+.game-card .scene-svg{transition:transform .4s ease}
+.game-card:hover .scene-svg{transform:scale(1.04)}
+.game-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.gc-label{position:absolute;left:12px;bottom:12px;padding:8px 14px;font-size:18px;line-height:1.1}
+.gc-sims{border-radius:24px}.gc-sims .gc-label{background:rgba(255,255,255,.92);color:#1d3a4a;border-radius:999px;font-family:"Comfortaa",sans-serif;font-weight:700}
+.gc-gta{border-radius:6px}.gc-gta .gc-label{background:rgba(10,5,16,.75);color:#fff;font-family:"Russo One",sans-serif;border-left:3px solid #ff3d8b}
+.gc-minecraft{border-radius:0;box-shadow:0 0 0 3px #1f1f1f}.gc-minecraft .gc-label{background:#8b8b8b;color:#fff;font-family:"Pixelify Sans",monospace;box-shadow:inset 3px 3px 0 #b8b8b8,inset -3px -3px 0 #555;text-shadow:2px 2px 0 #3f3f3f}
+.gc-fnaf{border-radius:3px}.gc-fnaf .gc-label{background:rgba(0,0,0,.75);color:#e8e2d8;font-family:"Rubik Glitch",sans-serif;border:1px solid #3a2a2a}
+.gc-dota{border-radius:8px;box-shadow:inset 0 0 0 1px #6b5426}.gc-dota .gc-label{background:rgba(12,15,20,.82);color:#e8c46a;font-family:"Cormorant SC",serif;font-weight:700;font-size:22px;border:1px solid #6b5426;border-radius:4px}
+
+/* ===== Game ===== */
+.game-grid{display:grid;grid-template-areas:"hud" "scene" "card";gap:16px}
+.g-hud{grid-area:hud}
+.g-scene{grid-area:scene}
+.g-card{grid-area:card}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-family:var(--head);font-size:15px}
+.progress{display:flex;gap:5px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress i.y{background:var(--ok)}
+.progress i.n{background:var(--bad)}
+.progress i.cur{background:var(--accent)}
+.scene-box{height:190px;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line)}
+.story{font-size:15px;color:var(--muted);margin:0 0 18px;max-width:52ch}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,36px)}
+.formula{font-family:var(--math);font-style:italic;font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+.ask{margin:8px 0 24px;font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt:last-child{grid-column:span 2}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:10px 6px;border:1px solid transparent;background:var(--opt);color:var(--opt-fg);border-radius:var(--opt-radius);cursor:pointer;transition:background .12s,transform .12s;touch-action:manipulation}
+.opt:hover:not(:disabled){background:var(--opt-hover)}
+.opt:active:not(:disabled){transform:scale(.97)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt .let{font-family:var(--head);font-size:12px;opacity:.6}
+.opt .val{font-family:var(--math);font-size:19px;line-height:1.2;text-align:center}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-bg);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.dim{opacity:.4}
+
+.after{display:none;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);gap:16px;flex-direction:column;align-items:stretch}
+.after.on{display:flex;animation:in .25s ease}
+.fb-title{font-family:var(--head);font-size:19px;margin:0 0 4px}
+.after.good .fb-title{color:var(--ok)}
+.after.badf .fb-title{color:var(--bad)}
+.fb-exp{margin:0;font-size:15px;color:var(--muted)}
+.fb-exp b{color:var(--fg)}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-fg);font-family:var(--head);font-size:15px;border-radius:var(--opt-radius);touch-action:manipulation}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* HUD bits */
+.bar{width:90px;height:8px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar span{display:block;height:100%;background:#2fa84f;transition:width .4s}
+.hud-r{display:flex;align-items:center;gap:10px}
+.stars{letter-spacing:2px}.stars .on{color:#ffd23f}.stars .off{color:rgba(255,255,255,.22)}
+.money{color:#6dff9d}
+.hearts{display:flex;gap:3px}
+.heart{width:15px;height:13px;background:#3a3a3a;clip-path:polygon(0 25%,25% 0,50% 25%,75% 0,100% 25%,100% 55%,50% 100%,0 55%)}
+.heart.full{background:#e0261b}
+.xp{color:#7fff3a}
+.clock{font-size:22px}
+.gold{color:#e8c46a}
+
+/* world tweaks */
+body[data-game="gta"] .card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body[data-game="gta"] .hud{text-shadow:2px 2px 0 #000;color:#fff}
+body[data-game="gta"] .fb-title{text-shadow:2px 2px 0 #000;font-size:22px}
+body[data-game="minecraft"] .card,body[data-game="minecraft"] .scene-box{border:0;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555,0 0 0 3px #1f1f1f}
+body[data-game="minecraft"] .scene-box{box-shadow:0 0 0 3px #1f1f1f}
+body[data-game="minecraft"] .opt{box-shadow:inset 3px 3px 0 #b8b8b8,inset -3px -3px 0 #555,0 0 0 2px #1f1f1f;text-shadow:1px 1px 0 #3f3f3f}
+body[data-game="minecraft"] .opt.right{background:#5aa02c}
+body[data-game="minecraft"] .opt.wrong{background:#a1170e}
+body[data-game="minecraft"] .btn{box-shadow:inset 3px 3px 0 #8fd060,inset -3px -3px 0 #2e5a14,0 0 0 2px #1f1f1f;text-shadow:1px 1px 0 #2e5a14}
+body[data-game="minecraft"] .hud{color:#fff;text-shadow:2px 2px 0 #2a1a0a}
+body[data-game="minecraft"] .story{color:#3a3a3a}
+body[data-game="minecraft"] .progress i{background:rgba(0,0,0,.35)}
+body[data-game="minecraft"] .progress i.y{background:#7fff3a}
+body[data-game="minecraft"] .progress i.n{background:#e0261b}
+body[data-game="minecraft"] .progress i.cur{background:#fff}
+body[data-game="minecraft"] .btn.ghost{background:#8b8b8b;color:#fff;box-shadow:inset 3px 3px 0 #b8b8b8,inset -3px -3px 0 #555,0 0 0 2px #1f1f1f;text-shadow:1px 1px 0 #3f3f3f}
+body[data-game="minecraft"] .fb-exp{color:#3a3a3a}
+body[data-game="minecraft"] .res-intro,body[data-game="minecraft"] .res-tip,body[data-game="minecraft"] .res-text,body[data-game="minecraft"] .res-name{color:#fff;text-shadow:2px 2px 0 #2a1a0a}
+body[data-game="fnaf"] .fb-title{font-family:"IBM Plex Mono",monospace;font-weight:600}
+body[data-game="dota"] .btn{background:linear-gradient(180deg,#e2b94e,#a67c1f);font-weight:700}
+body[data-game="dota"] .hud,body[data-game="dota"] .fb-title{font-weight:700}
+body[data-game="dota"] .fb-title{font-size:22px}
+
+/* ===== Result ===== */
+.res-grid{display:grid;gap:24px;align-items:center}
+.res-art{position:relative;height:220px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+#resScene{position:absolute;inset:0}
+.res-art .scene-svg{filter:saturate(.9) brightness(.85)}
+.res-item{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);border:1px solid var(--line);padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+body[data-game="minecraft"] .res-item{border-radius:0;background:#c6c6c6;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555,0 0 0 3px #1f1f1f}
+body[data-game="minecraft"] .res-art{border:0;box-shadow:0 0 0 3px #1f1f1f}
+.res-intro{margin:0;color:var(--muted);font-size:15px}
+.res-name{font-family:var(--head);font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.01em;margin:6px 0 14px}
+.res-text{margin:0;max-width:44ch}
+.res-score{display:flex;gap:6px;margin:24px 0 8px}
+.res-score span{width:32px;height:32px;display:grid;place-items:center;border-radius:var(--opt-radius);font-family:var(--head);font-size:13px}
+.res-score .y{background:var(--ok-bg);color:var(--ok)}
+.res-score .n{background:var(--bad-bg);color:var(--bad)}
+.res-tip{margin:0 0 24px;font-size:14px;color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-row .btn{flex:1 1 160px}
+
+
+
+/* ===== Sims life-sim UI ===== */
+.sims-panel{margin-top:14px;padding:14px 16px 16px;border-radius:26px;background:linear-gradient(180deg,#3b86dc 0%,#1d56a6 100%);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 8px 0 #bfe3ee;font-family:"Comfortaa",sans-serif}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sp-clock{background:#0f3770;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;letter-spacing:.04em;color:#9fe3ff;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.sp-speed{display:flex;gap:4px}
+.sp-speed i{font-style:normal;font-size:11px;min-width:30px;height:24px;display:grid;place-items:center;border-radius:999px;background:rgba(255,255,255,.16)}
+.sp-speed i.on{background:#6bd34a;color:#0f3a12}
+.sp-needs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.need{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700}
+.need-bar{height:10px;border-radius:999px;background:rgba(0,0,0,.28);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.need-bar span{display:block;height:100%;border-radius:999px;transition:width .5s ease,background .5s}
+.sp-mood{margin-top:12px}
+.moodlet{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.18)}
+.moodlet.good{background:#6bd34a;color:#0f3a12}
+.moodlet.bad{background:#e5533d;color:#fff}
+.sims-money{font-family:"Comfortaa",sans-serif;font-weight:700;color:#1f7a3a;background:#e2f6e5;padding:4px 12px;border-radius:999px}
+body[data-game="sims"]{--bg-img:radial-gradient(circle at 12% 0%,#f4fbe9 0%,transparent 50%),repeating-linear-gradient(30deg,rgba(29,86,166,.035) 0 1px,transparent 1px 28px),repeating-linear-gradient(-30deg,rgba(29,86,166,.035) 0 1px,transparent 1px 28px),linear-gradient(170deg,#d9f1fb 0%,#e9f8e4 100%)}
+body[data-game="sims"] .story{position:relative;background:#fff;border:2px solid #d6e9f4;border-radius:22px;padding:12px 16px;color:#3d6475;margin-bottom:26px;max-width:none}
+body[data-game="sims"] .story::before,body[data-game="sims"] .story::after{content:"";position:absolute;background:#fff;border:2px solid #d6e9f4;border-radius:50%}
+body[data-game="sims"] .story::before{width:14px;height:14px;left:28px;bottom:-12px}
+body[data-game="sims"] .story::after{width:8px;height:8px;left:20px;bottom:-22px}
+body[data-game="sims"] .scene-box{border:4px solid #fff;box-shadow:0 8px 0 #bfe3ee}
+body[data-game="sims"] .card{box-shadow:0 8px 0 #bfe3ee}
+body[data-game="sims"] .opt{border:2px solid #d6e9f4;background:#fff}
+body[data-game="sims"] .opt:hover:not(:disabled){background:#eef8fd;border-color:#9fd0ea}
+body[data-game="sims"] .opt.right{background:#e2f6e5;border-color:#2fa84f}
+body[data-game="sims"] .opt.wrong{background:#fde8e6;border-color:#d4483f}
+body[data-game="sims"] .btn{background:linear-gradient(180deg,#4fc06a,#25914a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #1b6e37}
+body[data-game="sims"] .btn.ghost{background:#fff;box-shadow:inset 0 0 0 2px #d6e9f4,0 4px 0 #bfe3ee}
+body[data-game="sims"] .res-item{background:#fff;border:4px solid #d6e9f4}
+@media (max-width:639px){ .sims-panel{padding:12px 14px;margin-top:12px} .sp-speed i{min-width:26px} body[data-game="sims"] .scene-box{height:210px} .sp-mood{margin-top:10px} }
+@media (min-width:640px) and (max-width:1023px){ body[data-game="sims"] .scene-box{height:320px} }
+
+/* ===== Explanations ===== */
+.fb-rule{margin:10px 0 0;font-family:var(--math);font-size:15px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.tag{font-family:var(--head);font-size:12px;padding:2px 8px;border-radius:999px;background:var(--opt);color:var(--muted)}
+.review{margin-top:clamp(40px,6vw,72px)}
+.review-title{font-family:var(--head);font-size:clamp(22px,3vw,28px);margin:0 0 6px}
+.review-sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+.rv summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.rv-num{width:32px;height:32px;display:grid;place-items:center;border-radius:var(--opt-radius);font-family:var(--head);font-size:14px}
+.rv.y .rv-num{background:var(--ok-bg);color:var(--ok)}
+.rv.n .rv-num{background:var(--bad-bg);color:var(--bad)}
+.rv-q{min-width:0;display:flex;flex-direction:column}
+.rv-f{font-family:var(--math);font-style:italic;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-ask{font-size:13px;color:var(--muted)}
+.rv-ans{font-family:var(--head);font-size:14px;white-space:nowrap}
+.rv.y .rv-ans{color:var(--ok)}
+.rv.n .rv-ans{color:var(--bad)}
+.rv-body{padding:4px 18px 20px 64px}
+.rv-rule{margin:0 0 12px;font-family:var(--math);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rv-steps{margin:0 0 14px;padding-left:20px;font-family:var(--math)}
+.rv-steps li{margin:4px 0}
+.rv-steps li::marker{font-family:var(--head);color:var(--muted)}
+.rv-trap{margin:0;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+body[data-game="minecraft"] .review-title,body[data-game="minecraft"] .review-sub{color:#fff;text-shadow:2px 2px 0 #2a1a0a}
+body[data-game="minecraft"] .rv{border:0;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,0 0 0 3px #1f1f1f;background:#c6c6c6}
+body[data-game="minecraft"] .rv-trap,body[data-game="minecraft"] .rv-ask{color:#3a3a3a}
+body[data-game="minecraft"] .tag{background:#8b8b8b;color:#fff}
+@media (max-width:639px){
+  .rv summary{grid-template-columns:auto 1fr;gap:10px;padding:12px 14px}
+  .rv-ans{grid-column:2}
+  .rv-body{padding:4px 14px 18px 14px}
+  .rv-f{white-space:normal}
+}
+
+/* ----- Tablet (≥ 640px) ----- */
+@media (min-width:640px){
+  .games{grid-template-columns:repeat(6,1fr);gap:14px}
+  .game-card{grid-column:span 3;height:190px}
+  .game-card:nth-child(5){grid-column:span 6}
+  .gc-label{left:16px;bottom:16px;font-size:20px}
+  .scene-box{height:200px}
+  .opts{grid-template-columns:repeat(5,1fr)}
+  .opt:last-child{grid-column:auto}
+  .opt{min-height:80px}
+  .after{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .res-art{height:280px}
+  .res-item{width:180px;height:180px}
+  .btn-row .btn{flex:0 0 auto}
+}
+/* ----- Laptop / desktop (≥ 1024px) ----- */
+@media (min-width:1024px){
+  .games{gap:18px}
+  .game-card{grid-column:span 2;height:240px}
+  .game-card:nth-child(4),.game-card:nth-child(5){grid-column:span 3;height:220px}
+  .menu-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+  .menu-sub{margin-bottom:8px}
+  .game-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"scene hud" "scene card";grid-template-rows:auto 1fr;column-gap:40px;row-gap:20px;align-items:start}
+  .g-scene{position:sticky;top:24px}
+  .scene-box{height:auto;aspect-ratio:4/3}
+  .story{font-size:16px}
+  .formula{font-size:42px}
+  .opt .val{font-size:21px}
+  .res-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+  .res-art{height:auto;aspect-ratio:1/1}
+  .res-item{width:220px;height:220px;padding:26px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><defs id="defs"></defs></svg>
+<header class="top wrap">
+  <button class="zh-home" id="logo" aria-label="znohub, на головну"><svg class="zh-logo" viewBox="0 0 1000 214.3" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="znohub."><svg x="0.0" y="56.7" width="282.7" height="155.1" viewBox="0 0 43 24" preserveAspectRatio="none"><path d="M19.1694 23.5794H0L9.68128 6.3699H0V0.496637H19.1694L9.48808 17.7062H19.1694V23.5794Z" fill="currentColor"/>
+<path d="M28.2925 23.5794H22.4322V0.453451H23.849L25.781 2.69911C26.7255 1.8354 27.7916 1.17321 28.9794 0.712566C30.1815 0.237522 31.4337 0 32.736 0C34.1385 0 35.4622 0.27351 36.7073 0.82053C37.9523 1.35315 39.04 2.09451 39.9702 3.0446C40.9004 3.98029 41.6302 5.08153 42.1597 6.34831C42.7035 7.6007 42.9754 8.93946 42.9754 10.3646V23.5794H37.1151V10.3646C37.1151 9.75999 37.0007 9.19138 36.7717 8.65875C36.5427 8.11173 36.2279 7.63669 35.8272 7.23362C35.4265 6.83055 34.9614 6.51386 34.4319 6.28353C33.9024 6.05321 33.3371 5.93805 32.736 5.93805C32.1207 5.93805 31.5411 6.05321 30.9973 6.28353C30.4535 6.51386 29.9812 6.83055 29.5805 7.23362C29.1798 7.63669 28.865 8.11173 28.636 8.65875C28.407 9.19138 28.2925 9.75999 28.2925 10.3646V23.5794Z" fill="currentColor"/></svg><svg x="457.9" y="0.0" width="475.4" height="214.3" viewBox="0 0 73 33" preserveAspectRatio="none"><path d="M5.85715 32.1507H0V0H5.85715V10.1585C6.558 9.62873 7.28031 9.25647 8.02408 9.0417C8.76784 8.81262 9.52591 8.69807 10.2983 8.69807C11.7143 8.69807 13.0445 8.97011 14.2889 9.51419C15.5332 10.0439 16.6131 10.7813 17.5285 11.7263C18.4582 12.657 19.1877 13.7523 19.7169 15.0122C20.2604 16.2579 20.5322 17.5894 20.5322 19.0069V32.1507H14.6321V19.0069H14.675C14.675 18.4056 14.5606 17.84 14.3318 17.3102C14.1029 16.7662 13.7883 16.2937 13.3878 15.8928C12.9873 15.4919 12.5224 15.1769 11.9932 14.9478C11.464 14.7187 10.899 14.6042 10.2983 14.6042C9.68324 14.6042 9.10397 14.7187 8.56045 14.9478C8.01693 15.1769 7.54492 15.4919 7.14443 15.8928C6.74394 16.2937 6.42927 16.7662 6.20042 17.3102C5.97157 17.84 5.85715 18.4056 5.85715 19.0069V32.1507Z" fill="currentColor"/>
+<path d="M41.4291 29.4661C40.9571 29.8956 40.4494 30.3037 39.9058 30.6902C39.3766 31.0625 38.8188 31.3918 38.2324 31.6782C37.6459 31.9502 37.0381 32.165 36.4087 32.3225C35.7937 32.4943 35.1643 32.5802 34.5207 32.5802C33.1047 32.5802 31.7745 32.3296 30.5301 31.8285C29.2857 31.3274 28.1915 30.6187 27.2475 29.7023C26.3178 28.7717 25.5812 27.6477 25.0377 26.3305C24.5085 24.9989 24.2439 23.5099 24.2439 21.8633V9.14908H30.0796V21.8633C30.0796 22.6365 30.194 23.3309 30.4228 23.9465C30.666 24.5479 30.9878 25.0562 31.3883 25.4714C31.7888 25.8866 32.2536 26.2016 32.7829 26.4164C33.3264 26.6311 33.9057 26.7385 34.5207 26.7385C35.1214 26.7385 35.6864 26.6025 36.2156 26.3305C36.7591 26.0441 37.2311 25.6718 37.6316 25.2137C38.0321 24.7555 38.3468 24.2401 38.5756 23.6674C38.8045 23.0803 38.9189 22.479 38.9189 21.8633V9.14908H44.7761V32.1507H43.3601L41.4291 29.4661Z" fill="currentColor"/>
+<path d="M72.2596 20.4458C72.2596 22.2499 71.9521 23.8964 71.337 25.3855C70.722 26.8745 69.8853 28.156 68.8268 29.2298C67.7684 30.2893 66.524 31.1126 65.0937 31.6996C63.6777 32.2867 62.1544 32.5802 60.5239 32.5802C58.9076 32.5802 57.3843 32.2795 55.954 31.6782C54.538 31.0768 53.2936 30.2392 52.2209 29.1654C51.1624 28.0916 50.3257 26.8173 49.7107 25.3425C49.0956 23.8535 48.7881 22.2213 48.7881 20.4458V0H54.6667V10.7384C54.9814 10.3375 55.3604 9.97952 55.8038 9.66453C56.2615 9.34953 56.7478 9.09181 57.2627 8.89136C57.7919 8.69091 58.3355 8.54058 58.8933 8.44035C59.4511 8.32581 59.9946 8.26854 60.5239 8.26854C62.1544 8.26854 63.6777 8.57637 65.0937 9.19204C66.524 9.79339 67.7684 10.6381 68.8268 11.7263C69.8853 12.8144 70.722 14.103 71.337 15.5921C71.9521 17.0668 72.2596 18.6848 72.2596 20.4458ZM66.3595 20.4458C66.3595 19.5581 66.2022 18.7349 65.8875 17.976C65.5872 17.2029 65.1724 16.5371 64.6432 15.9787C64.1139 15.4203 63.4918 14.9836 62.7766 14.6686C62.0757 14.3536 61.3248 14.1961 60.5239 14.1961C59.7229 14.1961 58.9648 14.3751 58.2496 14.733C57.5488 15.0767 56.9338 15.542 56.4045 16.129C55.8753 16.7017 55.4605 17.3675 55.1602 18.1264C54.8598 18.8709 54.7096 19.644 54.7096 20.4458C54.7096 21.3335 54.8598 22.1568 55.1602 22.9157C55.4605 23.6745 55.8753 24.3331 56.4045 24.8915C56.9338 25.4499 57.5488 25.8938 58.2496 26.2231C58.9648 26.5381 59.7229 26.6956 60.5239 26.6956C61.3248 26.6956 62.0757 26.5381 62.7766 26.2231C63.4918 25.8938 64.1139 25.4499 64.6432 24.8915C65.1724 24.3331 65.5872 23.6745 65.8875 22.9157C66.2022 22.1568 66.3595 21.3335 66.3595 20.4458Z" fill="currentColor"/></svg><svg x="296.9" y="60.0" width="147.6" height="147.6" viewBox="0 0 23 23" preserveAspectRatio="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.2193 22.4385C17.4155 22.4385 22.4385 17.4153 22.4385 11.2193C22.4385 5.02323 17.4155 0 11.2193 0C5.02299 0 0 5.02323 0 11.2193C0 17.4153 5.02299 22.4385 11.2193 22.4385ZM10.7941 5.14327C10.1324 4.56973 9.13124 4.64118 8.55782 5.30285C7.9844 5.96452 8.05598 6.96583 8.71764 7.53936L12.7642 11.0463L8.66298 14.9487C8.02871 15.5522 8.00382 16.5559 8.60737 17.19C9.21091 17.8245 10.2145 17.8492 10.8488 17.2457L16.0199 12.3249C16.802 11.5808 16.7728 10.3246 15.9569 9.61725L10.7941 5.14327Z" fill="currentColor"/></svg><svg x="947.5" y="158.4" width="52.5" height="53.4" viewBox="0 0 8 9" preserveAspectRatio="none"><path d="M7.98659 4.05668C7.98659 6.29712 6.19873 8.11336 3.99329 8.11336C1.78786 8.11336 0 6.29712 0 4.05668C0 1.81624 1.78786 0 3.99329 0C6.19873 0 7.98659 1.81624 7.98659 4.05668Z" fill="currentColor"/></svg></svg></button>
+  <button class="top-exit" id="quit" hidden>Вийти</button>
+</header>
+
+<main class="wrap">
+  <section class="screen on" id="menu">
+    <div class="menu-head">
+      <h1 class="menu-title">Похідні,<br>але в грі</h1>
+      <p class="menu-sub">Обери світ і пройди 5 завдань. Без таймера. У кінці дізнаєшся, хто ти з персонажів.</p>
+    </div>
+    <div class="games" id="games"></div>
+  </section>
+
+  <section class="screen" id="game">
+    <div class="game-grid">
+      <div class="g-hud">
+        <div class="hud"><div id="hudLeft"></div><div class="hud-r" id="hudRight"></div></div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="g-scene">
+        <div class="scene-box" id="scene"></div>
+        <div class="sims-panel" id="simsPanel" hidden></div>
+      </div>
+      <div class="g-card card">
+        <p class="story" id="story"></p>
+        <p class="formula" id="formula"></p>
+        <p class="ask" id="ask"></p>
+        <div class="opts" id="opts" role="group" aria-label="Варіанти відповіді"></div>
+        <div class="after" id="after" aria-live="polite">
+          <div>
+            <p class="fb-title" id="fbTitle"></p>
+            <p class="fb-exp" id="fbExp"></p>
+            <p class="fb-rule" id="fbRule"></p>
+          </div>
+          <button class="btn" id="next">Далі</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="res-grid">
+      <div class="res-art"><div id="resScene"></div><div class="res-item" id="resItem"></div></div>
+      <div>
+        <p class="res-intro" id="resIntro"></p>
+        <h2 class="res-name" id="resName"></h2>
+        <p class="res-text" id="resText"></p>
+        <div class="res-score" id="recap"></div>
+        <p class="res-tip" id="resTip"></p>
+        <div class="btn-row">
+          <button class="btn" id="again">Зіграти ще раз</button>
+          <button class="btn ghost" id="toMenu">Інша гра</button>
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <h3 class="review-title">Розбір завдань</h3>
+      <p class="review-sub">Помилки розгорнуто одразу. Решту можна відкрити, щоб звірити хід розв’язання.</p>
+      <div id="review"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const LET = ["А","Б","В","Г","Д"];
+
+const QUESTIONS = [
+  {
+    formula: "f(x) = x<sup>3</sup> − 4x + 7",
+    ask: "Знайдіть f′(2).",
+    opts: ["12","4","8","7","15"], c: 2,
+    exp: "f′(x) = 3x<sup>2</sup> − 4, тому f′(2) = 3·4 − 4 = <b>8</b>."
+  },
+  {
+    formula: "f(x) = 5x<sup>2</sup> + 3x − 1",
+    ask: "Знайдіть f′(x).",
+    opts: ["10x + 3","5x + 3","10x<sup>2</sup> + 3","10x − 1","5x<sup>2</sup> + 3"], c: 0,
+    exp: "(5x<sup>2</sup>)′ = 10x, (3x)′ = 3, а похідна сталої (−1) дорівнює 0. Разом: <b>10x + 3</b>."
+  },
+  {
+    formula: "f(x) = 2√x",
+    ask: "Знайдіть f′(4).",
+    opts: ["1","2","4","0,5","0,25"], c: 3,
+    exp: "(√x)′ = 1/(2√x), тому f′(x) = 2 · 1/(2√x) = 1/√x. Отже f′(4) = 1/2 = <b>0,5</b>."
+  },
+  {
+    formula: "s(t) = t<sup>3</sup> − 3t<sup>2</sup> + 5",
+    ask: "Шлях у метрах, час у секундах. Знайдіть швидкість у момент t = 3 с.",
+    opts: ["5 м/с","9 м/с","27 м/с","3 м/с","12 м/с"], c: 1,
+    exp: "Швидкість — це похідна шляху: v(t) = 3t<sup>2</sup> − 6t. Тоді v(3) = 27 − 18 = <b>9 м/с</b>. (5 — це s(3), тобто положення, а не швидкість.)"
+  },
+  {
+    formula: "f(x) = x<sup>2</sup> − 6x + 1",
+    ask: "Знайдіть точку мінімуму функції.",
+    opts: ["−3","6","−8","1","3"], c: 4,
+    exp: "f′(x) = 2x − 6 = 0 ⇒ x = 3. Ліворуч похідна від’ємна, праворуч — додатна, отже x = <b>3</b> — точка мінімуму. (−8 — це значення f(3), а не сама точка.)"
+  }
+];
+
+const GAMES = {
+  sims: {
+    name:"The Sims", emoji:"🏡", tag:"Прокачай навичку «Логіка»", cls:"gc-sims",
+    label:"Завдання",
+    stories:[
+      "Твій сім сидить за шахами й прокачує логіку. Його задоволення змінюється за законом нижче. Знайди швидкість зміни, поки він не занудьгував.",
+      "Сім робить ремонт у новому домі. Вартість ремонту в симолеонах залежить від кількості кімнат x.",
+      "Шкала потреби «Розвага» росте, поки сім дивиться телевізор. Наскільки швидко вона росте на 4-й годині?",
+      "Сім вийшов на ранкову пробіжку районом. Залежність пройденого шляху від часу така:",
+      "Настрій сусіда-бурчуна протягом дня описує функція нижче. О котрій «годині» x він найпохмуріший?"
+    ],
+    ok:["Сім задоволений! +1 до логіки","Ідеальний ремонт!","Розвага на максимумі!","Рекорд пробіжки!","Сусід навіть усміхнувся!"],
+    bad:["Сім засмутився…","Ремонт пішов не за планом","Сім занудьгував","Сім спіткнувся","Сусід ще більше бурчить"],
+    results:[
+      {min:5, emoji:"🔮", name:"Белла Гот", text:"Загадкова й геніальна. Похідні для тебе — як дзеркальце в руках: усе під контролем, жодного зайвого руху. Маєш 5 із 5."},
+      {min:4, emoji:"🎩", name:"Мортімер Гот", text:"Серйозний, начитаний і майже бездоганний. Одна помилка — це просто сім задумався про вічне."},
+      {min:3, emoji:"💃", name:"Ніна Калієнте", text:"Яскраво, сміливо, з характером. Основа є, а дрібні промахи — це драма, яку можна виправити."},
+      {min:2, emoji:"🙂", name:"Боб Ньюбі", text:"Добряк, який щойно переїхав у район. Ще не все розставив по поличках, але старається — і це видно."},
+      {min:0, emoji:"🏊", name:"Сім, що забув вийти з басейну", text:"Драбинку хтось прибрав, і ти плаваєш кругами. Нічого: повтори правила похідних — і драбинка повернеться."}
+    ]
+  },
+  gta: {
+    name:"GTA", emoji:"🚗", tag:"П’ять місій у неоновому місті", cls:"gc-gta",
+    label:"Місія",
+    stories:[
+      "Рівень розшуку змінюється за формулою нижче. Порахуй, як швидко він росте, поки патрульні не завернули за ріг.",
+      "Ти відкрив автосалон. Прибуток залежить від кількості проданих тачок x.",
+      "Вмикаєш нітро — швидкість розгону описує функція нижче. Обчисли похідну на 4-й секунді.",
+      "Погоня по набережній! Залежність пройденого шляху від часу:",
+      "Пілот веде літак над містом. Висота змінюється за функцією нижче. Де найнижча точка траєкторії?"
+    ],
+    ok:["МІСІЮ ВИКОНАНО","МІСІЮ ВИКОНАНО","МІСІЮ ВИКОНАНО","МІСІЮ ВИКОНАНО","МІСІЮ ВИКОНАНО"],
+    bad:["МІСІЮ ПРОВАЛЕНО","МІСІЮ ПРОВАЛЕНО","МІСІЮ ПРОВАЛЕНО","МІСІЮ ПРОВАЛЕНО","МІСІЮ ПРОВАЛЕНО"],
+    results:[
+      {min:5, emoji:"🕶️", name:"Майкл Де Санта", text:"Ідеальний план, ідеальне виконання. Ти не розв’язуєш задачі — ти їх грабуєш. 5 із 5."},
+      {min:4, emoji:"🏎️", name:"Франклін Клінтон", text:"Холодна голова й точне кермо. Ще трохи практики — і ти на вершині."},
+      {min:3, emoji:"🚲", name:"Сі-Джей", text:"Повернувся на рідну вулицю й тримаєш її. Базу знаєш, але кілька поворотів пропустив."},
+      {min:2, emoji:"🧨", name:"Тревор Філіпс", text:"Енергії — на трьох, системи — нуль. Іноді влучаєш, іноді вибухає. Трохи порядку — і буде вогонь."},
+      {min:0, emoji:"🗣️", name:"Ламар", text:"Говориш багато, але на місію поки рано. Переглянь правила похідних — і повертайся з реваншем."}
+    ]
+  },
+  minecraft: {
+    name:"Minecraft", emoji:"⛏️", tag:"Копай знання блок за блоком", cls:"gc-minecraft",
+    label:"Рівень",
+    stories:[
+      "Ти копаєш шахту. Кількість добутих блоків залежить від часу x так:",
+      "Досвід за зачарування залежить від рівня x. Знайди, як швидко він змінюється.",
+      "Пшениця на фермі росте за законом нижче. Наскільки швидко вона росте на 4-й день?",
+      "Вагонетка мчить рейками крізь печеру. Пройдений шлях залежить від часу так:",
+      "Спускаєшся в печеру й знову піднімаєшся. Висота описується функцією нижче. Де найнижча точка?"
+    ],
+    ok:["Досягнення отримано!","Зачарування вдалося!","Урожай зібрано!","Вагонетка доїхала!","Алмази знайдено!"],
+    bad:["Ти впав у лаву…","Лазурит закінчився","Пшениця не проросла","Вагонетка злетіла з рейок","Тебе підірвало"],
+    results:[
+      {min:5, emoji:"⛏️", name:"Стів", text:"Класика, на якій тримається весь світ. Добув усі 5 алмазів і ще встиг побудувати маєток."},
+      {min:4, emoji:"🏹", name:"Алекс", text:"Швидка, влучна й винахідлива. Один блок упав не туди — але будівля все одно стоїть."},
+      {min:3, emoji:"🛡️", name:"Залізний голем", text:"Надійний захисник села. Основу тримаєш міцно, хоча деякі мобі ще прослизають."},
+      {min:2, emoji:"🧑‍🌾", name:"Селянин", text:"Хм-м-м. Торгуєшся, стараєшся, але формули поки міняєш не дуже вигідно. Попрактикуйся — і буде смарагдова угода."},
+      {min:0, emoji:"💥", name:"Кріпер", text:"Ш-ш-ш… бум. Цього разу розлетілося все. Збери блоки назад: повтори таблицю похідних і спробуй знову."}
+    ]
+  },
+  fnaf: {
+    name:"FNAF", emoji:"🔦", tag:"Протримайся до 6 ранку", cls:"gc-fnaf",
+    label:"Ніч",
+    stories:[
+      "Перша ніч. Заряд батареї в кабінеті витрачається за формулою нижче. Порахуй швидкість витрати на 2-й годині.",
+      "У вентиляції щось шарудить. Рівень шуму залежить від часу x так:",
+      "Хтось підкрадається з кімнати сцени. Відстань, яку він уже пройшов, описує функція нижче. Яка його швидкість на 4-й хвилині?",
+      "Хтось біжить західним коридором! Шлях залежить від часу так:",
+      "П’ята ніч. Рівень світла в коридорі змінюється за функцією нижче. Коли стане найтемніше?"
+    ],
+    ok:["Двері зачинено вчасно.","Тиша. Можна видихнути.","На камері — порожньо.","Встиг! Він стукає у двері.","Ти дожив до ранку."],
+    bad:["Батарея сіла…","Шум ближче…","Він уже на камері 2B…","Не встиг зачинити двері…","Світло згасло…"],
+    results:[
+      {min:5, emoji:"🕕", name:"Охоронець, що дожив до 6:00", text:"П’ять ночей, жодного промаху. Батарея ціла, двері зачинені вчасно, нерви — сталь."},
+      {min:4, emoji:"🐻", name:"Фредді", text:"Головний на сцені. Майже все під контролем — лише одного разу зник із камери не там, де треба."},
+      {min:3, emoji:"🐤", name:"Чіка", text:"Голодна до знань і невтомна. Половина з гаком — а ще трохи практики, і буде повний комплект."},
+      {min:2, emoji:"🐰", name:"Бонні", text:"Тихо з’являєшся в коридорі, але до кабінету поки не доходиш. Повтори правила — і дійдеш."},
+      {min:0, emoji:"🧁", name:"Кекс Чіки", text:"Сидиш на тарілці й мовчки дивишся на всіх. Не страшно: перечитай пояснення до задач і спробуй ще одну ніч."}
+    ]
+  },
+  dota: {
+    name:"Dota 2", emoji:"⚔️", tag:"П’ять хвиль до трону", cls:"gc-dota",
+    label:"Хвиля",
+    stories:[
+      "Золото твого героя залежить від часу на лінії так. Як швидко ти фармиш на 2-й хвилині?",
+      "Шкода від ультімейта залежить від рівня здібності x. Знайди похідну.",
+      "Мана регенерує за законом нижче. Наскільки швидко вона відновлюється на 4-й секунді?",
+      "Кур’єр несе предмет на лінію. Пройдений шлях залежить від часу так:",
+      "Під час тімфайту запас мани змінюється за функцією нижче. У яку мить x він мінімальний?"
+    ],
+    ok:["Перша кров!","Ворожий герой переможений","Ультімейт влучив!","Предмет доставлено","Трон зруйновано!"],
+    bad:["Тебе вбито","Ульта в порожнечу","Мана скінчилася","Кур’єра перехопили","Тімфайт програно"],
+    results:[
+      {min:5, emoji:"🌀", name:"Інвокер", text:"Десять заклинань у голові — і жодного зайвого натискання. Похідні для тебе — просто ще одна комбінація. 5 із 5."},
+      {min:4, emoji:"🗡️", name:"Антимаг", text:"Холодний розрахунок і ідеальний фарм. Одна помилка — це просто телепорт не в той бік."},
+      {min:3, emoji:"🪝", name:"Пудж", text:"Хук влучає частіше, ніж промахується. Основу знаєш — додай точності, і будеш тягнути всіх."},
+      {min:2, emoji:"💣", name:"Течіс", text:"Хаос — твоя стихія. Іноді спрацьовує геніально, частіше — випадково. Систематизуй правила."},
+      {min:0, emoji:"🐴", name:"Кур’єр", text:"Носиш предмети іншим, але сам поки на базі. Повтори таблицю похідних — і наступного разу понесеш перемогу."}
+    ]
+  }
+};
+
+
+// ===== Illustrations (original SVG, drawn in code) =====
+const PX = (map, pal, cell = 10, ox = 0, oy = 0) => {
+  let s = "";
+  map.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (pal[ch]) s += `<rect x="${ox + x * cell}" y="${oy + y * cell}" width="${cell}" height="${cell}" fill="${pal[ch]}"/>`;
+  }));
+  return s;
+};
+
+// shared gradients live in one always-rendered <svg>, so hidden screens never break fills
+const DEFS = `
+<linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cff2"/><stop offset="1" stop-color="#dff5fb"/></linearGradient>
+<pattern id="s-fence" width="14" height="34" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="8" height="30" fill="#ffffff"/><polygon points="3,4 7,0 11,4" fill="#ffffff"/></pattern>
+<radialGradient id="s-ball" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#e9dbff"/><stop offset=".45" stop-color="#a77bff"/><stop offset="1" stop-color="#4b23a8"/></radialGradient>
+<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170a2e"/><stop offset=".42" stop-color="#55185c"/><stop offset=".72" stop-color="#cf445d"/><stop offset="1" stop-color="#ff9a4a"/></linearGradient>
+<linearGradient id="g-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+<clipPath id="g-sunclip"><circle cx="200" cy="175" r="72"/></clipPath>
+<linearGradient id="g-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset=".5" stop-color="#2a0f3a"/><stop offset="1" stop-color="#0a0510"/></linearGradient>
+<linearGradient id="m-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0ff"/><stop offset="1" stop-color="#bfe0ff"/></linearGradient>
+<pattern id="f-floor" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#141010"/><rect width="20" height="20" fill="#2a2222"/><rect x="20" y="20" width="20" height="20" fill="#2a2222"/></pattern>
+<pattern id="f-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#1d3a2c"/><rect y="2" width="4" height="2" fill="#0f2219"/></pattern>
+<radialGradient id="f-beam" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".22"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="f-vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+<radialGradient id="f-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="d-rad" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b6ff9a" stop-opacity=".85"/><stop offset="1" stop-color="#b6ff9a" stop-opacity="0"/></radialGradient>
+<radialGradient id="d-dire" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="d-orb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+`;
+
+const svg = (body, vb = "0 0 400 300", cls = "scene-svg") =>
+  `<svg class="${cls}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+
+// ---------- Scenes ----------
+// ===== Upgraded scenes (original art, drawn in code) =====
+const DEFS2 = `
+<linearGradient id="s2-wallR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c79f"/><stop offset="1" stop-color="#cfa77a"/></linearGradient>
+<linearGradient id="s2-wallL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4b088"/><stop offset="1" stop-color="#b58e66"/></linearGradient>
+<linearGradient id="s2-floorShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<linearGradient id="s2-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".45"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+<radialGradient id="s2-ring" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#7ee0ff" stop-opacity="0"/><stop offset=".85" stop-color="#7ee0ff" stop-opacity=".9"/><stop offset="1" stop-color="#7ee0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="s2-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fae45"/><stop offset="1" stop-color="#4f8a32"/></linearGradient>
+
+<linearGradient id="g2-bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c1646"/><stop offset="1" stop-color="#12081e"/></linearGradient>
+<linearGradient id="g2-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6a" stop-opacity="0"/><stop offset="1" stop-color="#ff7a6a" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g2-refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></linearGradient>
+<linearGradient id="g2-car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7ab0"/><stop offset=".5" stop-color="#ff3d8b"/><stop offset="1" stop-color="#a3125a"/></linearGradient>
+<linearGradient id="g2-mnt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a6e"/><stop offset="1" stop-color="#3a1a4e"/></linearGradient>
+<radialGradient id="g2-head" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="m2-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset=".7" stop-color="#a9d3ff"/><stop offset="1" stop-color="#d7ecff"/></linearGradient>
+<linearGradient id="m2-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<radialGradient id="m2-torch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="f2-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2020"/><stop offset="1" stop-color="#1a1414"/></linearGradient>
+<radialGradient id="f2-lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+<radialGradient id="f2-screen" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#7dffa8" stop-opacity=".35"/><stop offset="1" stop-color="#7dffa8" stop-opacity="0"/></radialGradient>
+<linearGradient id="f2-uniform" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4f8a"/><stop offset="1" stop-color="#22305a"/></linearGradient>
+
+<pattern id="d2-grass" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#24461f"/><path d="M3 12 l1 -4 l1 4 M10 6 l1 -4 l1 4 M12 14 l1 -3 l1 3" stroke="#35632b" stroke-width="1"/></pattern>
+<pattern id="d2-ash" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#2e1c18"/><circle cx="4" cy="5" r="1.2" fill="#46281f"/><circle cx="12" cy="11" r="1.5" fill="#3a221c"/></pattern>
+<linearGradient id="d2-river" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d7aa0"/><stop offset="1" stop-color="#1f5a7c"/></linearGradient>
+<radialGradient id="d2-staff" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fe8ff" stop-opacity="1"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="d2-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+`;
+
+// ---------- shared: a friendly, expressive person ----------
+function figure(x, y, o, sc = 1){
+  const { skin, hair, style = "short", shirt, pants, shoes = "#2b2b2b", mood = "smile", arms = "down", extra = "" } = o;
+  const shade = "#000";
+  const mouth = mood === "smile" ? `<path d="M-3 -46.5 Q0 -44 3 -46.5" stroke="#5a2a1a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`
+             : mood === "worried" ? `<path d="M-2.6 -45 Q0 -47 2.6 -45" stroke="#5a2a1a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`
+             : `<ellipse cx="0" cy="-45.8" rx="1.8" ry="1.3" fill="#7a2a2a"/>`;
+  const brows = mood === "worried"
+    ? `<path d="M-5 -54.5 L-1.8 -53.6 M5 -54.5 L1.8 -53.6" stroke="${hair}" stroke-width="1.1" stroke-linecap="round"/>`
+    : `<path d="M-5 -53.6 Q-3.4 -54.6 -1.8 -53.8 M5 -53.6 Q3.4 -54.6 1.8 -53.8" stroke="${hair}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  const hairBack = style === "long" ? `<path d="M-8.5 -52 Q-10 -36 -6 -34 L6 -34 Q10 -36 8.5 -52Z" fill="${hair}"/>`
+                 : style === "bun" ? `<circle cx="0" cy="-63.5" r="4.2" fill="${hair}"/>`
+                 : style === "curly" ? `<g fill="${hair}"><circle cx="-7" cy="-55" r="4.5"/><circle cx="7" cy="-55" r="4.5"/><circle cx="-8" cy="-49" r="3.6"/><circle cx="8" cy="-49" r="3.6"/></g>` : "";
+  const hairTop = style === "curly"
+    ? `<g fill="${hair}"><circle cx="-4" cy="-59" r="4.4"/><circle cx="3" cy="-60" r="4.6"/><circle cx="7" cy="-57" r="3.6"/><circle cx="-7.5" cy="-56.5" r="3.4"/></g>`
+    : `<path d="M-8 -51.5 Q-8.8 -62 0 -62.4 Q8.8 -62 8 -51.5 Q6.5 -56.5 1 -57 Q-4 -55.5 -8 -51.5Z" fill="${hair}"/>`;
+  const armL = arms === "wave"
+    ? `<path d="M-7 -36 Q-14 -44 -13 -54" stroke="${shirt}" stroke-width="4.6" stroke-linecap="round" fill="none"/><circle cx="-13" cy="-55.5" r="2.6" fill="${skin}"/>`
+    : `<path d="M-7.2 -36 Q-9.5 -27 -8.6 -20" stroke="${shirt}" stroke-width="4.6" stroke-linecap="round" fill="none"/><circle cx="-8.6" cy="-18.6" r="2.4" fill="${skin}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    <ellipse cx="0" cy="0" rx="10" ry="3.4" fill="${shade}" opacity=".22"/>
+    <path d="M-4.6 -20 L-4.2 -1.6 M4.6 -20 L4.2 -1.6" stroke="${pants}" stroke-width="4.8" stroke-linecap="round"/>
+    <ellipse cx="-4.6" cy="-0.8" rx="3.6" ry="1.8" fill="${shoes}"/><ellipse cx="4.6" cy="-0.8" rx="3.6" ry="1.8" fill="${shoes}"/>
+    <path d="M-7.8 -21 L7.8 -21 L8.4 -36 Q0 -41 -8.4 -36Z" fill="${shirt}"/>
+    <path d="M1 -21 L7.8 -21 L8.4 -36 Q4 -39 1 -39.6Z" fill="${shade}" opacity=".12"/>
+    ${armL}
+    <path d="M7.2 -36 Q9.5 -27 8.6 -20" stroke="${shirt}" stroke-width="4.6" stroke-linecap="round" fill="none"/><circle cx="8.6" cy="-18.6" r="2.4" fill="${skin}"/>
+    ${extra}
+    <rect x="-2" y="-42" width="4" height="4" fill="${skin}"/>
+    ${hairBack}
+    <ellipse cx="0" cy="-50.5" rx="7.8" ry="8.6" fill="${skin}"/>
+    <ellipse cx="-7.8" cy="-50" rx="1.4" ry="2" fill="${skin}"/><ellipse cx="7.8" cy="-50" rx="1.4" ry="2" fill="${skin}"/>
+    <ellipse cx="-2.9" cy="-50.6" rx="1.25" ry="1.6" fill="#1f1a1a"/><ellipse cx="2.9" cy="-50.6" rx="1.25" ry="1.6" fill="#1f1a1a"/>
+    <circle cx="-2.5" cy="-51.1" r=".45" fill="#fff"/><circle cx="3.3" cy="-51.1" r=".45" fill="#fff"/>
+    <circle cx="-4.8" cy="-47.4" r="1.6" fill="#ff7a7a" opacity=".28"/><circle cx="4.8" cy="-47.4" r="1.6" fill="#ff7a7a" opacity=".28"/>
+    ${brows}${mouth}${hairTop}
+  </g>`;
+}
+
+// ---------- THE SIMS-like: isometric home ----------
+function sceneSims(thought = "f′(x) = ?"){
+  const K = 17, OX = 200, OY = 92;
+  const P = (u, v, z = 0) => [OX + (u - v) * K, OY + (u + v) * K / 2 - z];
+  const pts = a => a.map(q => q.map(n => n.toFixed(1)).join(",")).join(" ");
+  const poly = (a, f, extra = "") => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
+  const box = (u, v, w, d, hgt, top, left, right, z0 = 0) => {
+    const z1 = z0 + hgt;
+    return poly([P(u + w, v, z1), P(u + w, v + d, z1), P(u + w, v + d, z0), P(u + w, v, z0)], right)
+         + poly([P(u, v + d, z1), P(u + w, v + d, z1), P(u + w, v + d, z0), P(u, v + d, z0)], left)
+         + poly([P(u, v, z1), P(u + w, v, z1), P(u + w, v + d, z1), P(u, v + d, z1)], top);
+  };
+  const shadow = (u, v, w, d) => poly([P(u - .1, v + .15), P(u + w + .25, v + .15), P(u + w + .25, v + d + .3), P(u - .1, v + d + .3)], "#000", 'opacity=".16"');
+  const WH = 80;
+  let s = `<rect width="400" height="300" fill="url(#s2-lawn)"/>`;
+  // garden: hedges, flowers, path
+  s += poly([P(10.4,4.2), P(14,4.2), P(14,5.6), P(10.4,5.6)], "#cdbb98");
+  [[24,252,22],[58,276,18],[352,266,20],[384,240,17],[300,292,18],[112,294,16],[10,214,14],[392,206,12]].forEach(([x,y,r]) =>
+    s += `<circle cx="${x}" cy="${y+3}" r="${r}" fill="#2f6a22" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f8a2c"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.55}" fill="#5aa83a"/>`);
+  [[30,244,"#ff8fb1"],[48,266,"#ffd23f"],[356,258,"#ff8fb1"],[372,232,"#fff"],[296,284,"#ffd23f"],[118,286,"#ff8fb1"]].forEach(([x,y,c]) =>
+    s += `<g fill="${c}"><circle cx="${x}" cy="${y}" r="2.4"/><circle cx="${x+5}" cy="${y+3}" r="2.2"/><circle cx="${x-4}" cy="${y+4}" r="2"/></g>`);
+  // foundation
+  s += poly([P(10,0), P(10,10), P(10,10,-9), P(10,0,-9)], "#7d5f43") + poly([P(0,10), P(10,10), P(10,10,-9), P(0,10,-9)], "#94714f");
+  // floor: kitchen tiles + wooden living area
+  for(let u = 0; u < 10; u++) for(let v = 0; v < 10; v++){
+    const wood = u >= 5 && v >= 5;
+    const f = wood ? ((u + v) % 2 ? "#b78653" : "#c39161") : ((u + v) % 2 ? "#93a2b1" : "#b3c0cc");
+    s += poly([P(u,v), P(u+1,v), P(u+1,v+1), P(u,v+1)], f, `stroke="${wood ? "#a0743f" : "#82909d"}" stroke-width=".5"`);
+    if(wood){ const [a1,b1] = P(u+.5,v), [a2,b2] = P(u+.5,v+1); s += `<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="#a0743f" stroke-width=".5"/>`; }
+  }
+  s += poly([P(0,0), P(10,0), P(10,10), P(0,10)], "url(#s2-floorShade)");
+  // rug
+  s += poly([P(5.4,5.8), P(9.4,5.8), P(9.4,9.4), P(5.4,9.4)], "#3d4f93");
+  s += poly([P(5.7,6.1), P(9.1,6.1), P(9.1,9.1), P(5.7,9.1)], "none", 'stroke="#e9c46a" stroke-width="1.3"');
+  s += poly([P(6.4,6.8), P(8.4,6.8), P(8.4,8.4), P(6.4,8.4)], "none", 'stroke="#6a7cc6" stroke-width="1.3"');
+  // walls with wallpaper + skirting
+  s += poly([P(0,0), P(10,0), P(10,0,WH), P(0,0,WH)], "url(#s2-wallR)");
+  s += poly([P(0,0), P(0,10), P(0,10,WH), P(0,0,WH)], "url(#s2-wallL)");
+  for(let i = .5; i < 10; i += 1){ const [x1,y1] = P(i,0,6), [x2,y2] = P(i,0,WH-8); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9b68b" stroke-width="2.2" opacity=".55"/>`; }
+  for(let i = .5; i < 10; i += 1){ const [x1,y1] = P(0,i,6), [x2,y2] = P(0,i,WH-8); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c49d74" stroke-width="2.2" opacity=".55"/>`; }
+  s += poly([P(0,0,0), P(10,0,0), P(10,0,6), P(0,0,6)], "#8a6444") + poly([P(0,0,0), P(0,10,0), P(0,10,6), P(0,0,6)], "#7a573a");
+  s += poly([P(0,0,WH), P(10,0,WH), P(10,0,WH-7), P(0,0,WH-7)], "#a8805a") + poly([P(0,0,WH), P(0,10,WH), P(0,10,WH-7), P(0,0,WH-7)], "#97704e");
+  // windows (with frames, sky, garden) + light on floor
+  const winR = (u1, u2) => poly([P(u1,0,24), P(u2,0,24), P(u2,0,62), P(u1,0,62)], "#fff")
+    + poly([P(u1+.18,0,27), P(u2-.18,0,27), P(u2-.18,0,59), P(u1+.18,0,59)], "#8fd0f0")
+    + poly([P(u1+.18,0,27), P(u2-.18,0,27), P(u2-.18,0,38), P(u1+.18,0,42)], "#5ea43e")
+    + poly([P((u1+u2)/2-.06,0,27), P((u1+u2)/2+.06,0,27), P((u1+u2)/2+.06,0,59), P((u1+u2)/2-.06,0,59)], "#fff")
+    + poly([P(u1+.18,0,43), P(u2-.18,0,43), P(u2-.18,0,45), P(u1+.18,0,45)], "#fff")
+    + poly([P(u1-.2,0,62), P(u2+.2,0,62), P(u2+.2,0,66), P(u1-.2,0,66)], "#e05a7a");
+  s += winR(3.8, 6.4);
+  s += poly([P(3.8,.1), P(6.4,.1), P(7.6,3.4), P(5.0,3.4)], "url(#s2-sun)");
+  s += poly([P(0,6.2,26), P(0,8.4,26), P(0,8.4,60), P(0,6.2,60)], "#fff")
+     + poly([P(0,6.38,29), P(0,8.22,29), P(0,8.22,57), P(0,6.38,57)], "#8fd0f0")
+     + poly([P(0,6.38,29), P(0,8.22,29), P(0,8.22,40), P(0,6.38,37)], "#5ea43e")
+     + poly([P(0,7.25,29), P(0,7.35,29), P(0,7.35,57), P(0,7.25,57)], "#fff");
+  s += poly([P(.1,6.2), P(.1,8.4), P(3.4,9.6), P(3.4,7.4)], "url(#s2-sun)");
+  // painting + shelf + wall clock
+  s += poly([P(7.5,0,30), P(9.4,0,30), P(9.4,0,60), P(7.5,0,60)], "#c9a24a");
+  s += poly([P(7.68,0,33), P(9.22,0,33), P(9.22,0,57), P(7.68,0,57)], "#f4d58d");
+  s += poly([P(7.68,0,33), P(9.22,0,33), P(9.22,0,44), P(8.5,0,50), P(7.68,0,43)], "#5f9fc9");
+  { const [x,y] = P(8.9,0,52); s += `<circle cx="${x}" cy="${y}" r="3" fill="#ffefa0"/>`; }
+  { const [x,y] = P(0,2.6,58); s += `<ellipse cx="${x}" cy="${y}" rx="6" ry="7" fill="#fff" stroke="#7a573a" stroke-width="1.5"/><path d="M${x} ${y} L${x} ${y-4} M${x} ${y} L${x+3} ${y+1}" stroke="#333" stroke-width="1"/>`; }
+  // fridge
+  s += shadow(0.1,0.1,1.4,1.4);
+  s += box(0.1,0.1,1.4,1.4,64,"#c7f0ec","#8fd6d1","#73c1bc");
+  s += poly([P(1.5,0.2,28), P(1.5,1.4,28), P(1.5,1.4,29), P(1.5,0.2,29)], "#5aa8a3");
+  s += poly([P(1.5,1.2,38), P(1.5,1.3,38), P(1.5,1.3,52), P(1.5,1.2,52)], "#e8f8f6");
+  // kitchen counter with doors, sink, stove
+  s += box(0.1,1.6,1.3,3.6,24,"#7cc0ec","#f6f6f6","#e2e2e2");
+  s += poly([P(0.1,1.6,24), P(1.45,1.6,24), P(1.45,5.2,24), P(0.1,5.2,24), P(0.1,5.2,25.5), P(1.45,5.2,25.5)], "#5aa3d6");
+  for(let k = 0; k < 3; k++){ const v = 1.85 + k * 1.15;
+    s += poly([P(1.4,v,4), P(1.4,v+.95,4), P(1.4,v+.95,19), P(1.4,v,19)], "#6a92dc");
+    s += poly([P(1.4,v+.12,6), P(1.4,v+.83,6), P(1.4,v+.83,17), P(1.4,v+.12,17)], "#7fa6ea");
+    const [hx,hy] = P(1.4,v+.75,13); s += `<circle cx="${hx}" cy="${hy}" r="1.1" fill="#f0f0f0"/>`; }
+  { const [x,y] = P(0.7,3.2,24); s += `<ellipse cx="${x}" cy="${y}" rx="9.5" ry="4.2" fill="#dfe7ec" stroke="#b8c4cc"/><ellipse cx="${x}" cy="${y+.5}" rx="7" ry="2.8" fill="#9fb2be"/><path d="M${x-2} ${y-2} L${x-2} ${y-11} Q${x-2} ${y-14} ${x+3} ${y-13}" stroke="#b8c4cc" stroke-width="2" fill="none"/>`; }
+  s += box(0.1,5.25,1.3,1.3,25,"#ececec","#fafafa","#e2e2e2");
+  [[0.45,5.55],[0.45,6.15],[1.0,5.55],[1.0,6.15]].forEach(([u,v]) => { const [x,y] = P(u,v,25); s += `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="2.3" fill="#3a3a3a"/><ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.2" fill="#e5533d" opacity=".55"/>`; });
+  s += poly([P(1.4,5.4,6), P(1.4,6.4,6), P(1.4,6.4,18), P(1.4,5.4,18)], "#2b2b2b");
+  // sofa + armchair
+  s += shadow(2,8.6,3,1.2);
+  s += box(2,8.6,3,1.2,10,"#e08a5a","#c9703f","#b45f33");
+  s += box(2,9.4,3,.45,24,"#e89a6c","#c9703f","#b45f33");
+  s += box(2,8.6,.4,1.2,16,"#e89a6c","#c9703f","#b45f33") + box(4.6,8.6,.4,1.2,16,"#e89a6c","#c9703f","#b45f33");
+  [[2.5,9.25],[3.9,9.25]].forEach(([u,v]) => { const [x,y] = P(u,v,16); s += `<rect x="${x-5}" y="${y-6}" width="10" height="9" rx="3" fill="#ffd23f" transform="rotate(-20 ${x} ${y})"/>`; });
+  // dining table + chairs + cake
+  s += shadow(3.4,3.2,2.6,2.0);
+  [[3.5,3.3],[5.85,3.3],[3.5,5.05],[5.85,5.05]].forEach(([u,v]) => s += box(u,v,0.15,0.15,20,"#7a7a7a","#666","#555"));
+  s += box(3.4,3.2,2.6,2.0,2.5,"#d7f0f7","#a8d3e0","#97c4d2",20);
+  [[2.75,3.5],[2.75,4.45],[6.2,3.5],[6.2,4.45]].forEach(([u,v]) => {
+    s += box(u,v,0.65,0.65,11,"#e04545","#b52f2f","#9e2626");
+    s += box(u < 4 ? u : u + .5,v,.12,.65,24,"#e04545","#b52f2f","#9e2626"); });
+  { const [x,y] = P(4.7,4.2,22.5); s += `<ellipse cx="${x}" cy="${y+2}" rx="12" ry="4.6" fill="#fff" stroke="#d9e4ea"/><path d="M${x-8} ${y-1} L${x-8} ${y-9} L${x+8} ${y-9} L${x+8} ${y-1}Z" fill="#5a8fe0"/><ellipse cx="${x}" cy="${y-1}" rx="8" ry="3" fill="#4a7fd0"/><ellipse cx="${x}" cy="${y-9}" rx="8" ry="3" fill="#f6f0ff"/><path d="M${x-8} ${y-8} q2 3 4 0 q2 3 4 0 q2 3 4 0 q2 3 4 0" stroke="#f6f0ff" stroke-width="1.6" fill="none"/>${[-4,0,4].map(d=>`<rect x="${x+d-.8}" y="${y-16}" width="1.6" height="6" fill="#ffb3c7"/><ellipse cx="${x+d}" cy="${y-17.5}" rx="1.3" ry="2" fill="#ffd23f"/>`).join("")}`; }
+  // TV on stand
+  s += shadow(8.4,7.2,1.1,1.0);
+  s += box(8.4,7.0,1.1,1.4,9,"#8a5a3b","#74492f","#603b25");
+  s += box(8.6,7.1,0.5,1.2,18,"#2a2a2a","#1f1f1f","#181818",9);
+  s += poly([P(9.1,7.2,11), P(9.1,8.2,11), P(9.1,8.2,25), P(9.1,7.2,25)], "#5a8fb0");
+  s += poly([P(9.1,7.2,18), P(9.1,7.7,25), P(9.1,7.2,25)], "#9fd0ec", 'opacity=".6"');
+  // floor lamp + plants
+  { const [x,y] = P(7.4,1.1,0); s += `<ellipse cx="${x}" cy="${y}" rx="7" ry="3" fill="#6a5a3a"/><rect x="${x-1}" y="${y-46}" width="2" height="46" fill="#6a5a3a"/><path d="M${x-11} ${y-40} L${x+11} ${y-40} L${x+7} ${y-56} L${x-7} ${y-56}Z" fill="#fff3d6"/><ellipse cx="${x}" cy="${y-40}" rx="16" ry="6" fill="#fff3d6" opacity=".25"/>`; }
+  const plant = (u, v, big) => { const [x,y] = P(u,v,0), k = big ? 1.2 : 1;
+    return `<ellipse cx="${x}" cy="${y}" rx="${8*k}" ry="${3*k}" fill="#000" opacity=".18"/><path d="M${x-7*k} ${y} L${x+7*k} ${y} L${x+9*k} ${y-13*k} L${x-9*k} ${y-13*k}Z" fill="#c0703e"/><rect x="${x-9.5*k}" y="${y-15*k}" width="${19*k}" height="${3*k}" fill="#a85d30"/><g fill="#3f9a3a"><ellipse cx="${x-7*k}" cy="${y-24*k}" rx="${5*k}" ry="${11*k}" transform="rotate(-28 ${x-7*k} ${y-24*k})"/><ellipse cx="${x+7*k}" cy="${y-24*k}" rx="${5*k}" ry="${11*k}" transform="rotate(28 ${x+7*k} ${y-24*k})"/><ellipse cx="${x}" cy="${y-28*k}" rx="${5*k}" ry="${13*k}"/></g><g fill="#5fbf4f"><ellipse cx="${x-6*k}" cy="${y-26*k}" rx="${2*k}" ry="${7*k}" transform="rotate(-28 ${x-6*k} ${y-26*k})"/><ellipse cx="${x+1*k}" cy="${y-31*k}" rx="${2*k}" ry="${8*k}"/></g>`; };
+  s += plant(9.3,1.2,true) + plant(0.9,9.1,false);
+  // people: before low walls so walls overlap feet slightly
+  const pA = P(3.0,6.7), pB = P(7.1,3.7), pC = P(7.0,7.4);
+  s += `<ellipse cx="${pB[0]}" cy="${pB[1]}" rx="15" ry="6.5" fill="url(#s2-ring)"/>`;
+  s += figure(pA[0], pA[1], {skin:"#8d5a3b", hair:"#1f140e", style:"curly", shirt:"#ff8a3d", pants:"#f2f2f2", shoes:"#e5533d", mood:"open", arms:"wave"}, 1.08);
+  s += figure(pC[0], pC[1], {skin:"#c68b62", hair:"#3a1f12", style:"bun", shirt:"#d94f7a", pants:"#4f5a68", mood:"smile"}, 1.08);
+  s += figure(pB[0], pB[1], {skin:"#f2cba8", hair:"#d9a441", style:"short", shirt:"#4b8de0", pants:"#2f3b6b", mood:"smile"}, 1.1);
+  // thought bubble
+  { const [x,y] = pB; const bx = x + 20, by = y - 96;
+    s += `<circle cx="${x+6}" cy="${y-70}" r="2.6" fill="#fff"/><circle cx="${x+11}" cy="${y-78}" r="3.8" fill="#fff"/>
+      <path d="M${bx-42} ${by+8} q-8 -16 8 -22 q4 -14 22 -10 q12 -10 26 0 q18 -4 22 10 q16 6 8 22 q6 14 -12 18 q-8 10 -24 4 q-14 8 -26 -2 q-20 0 -24 -20z" fill="#fff" stroke="#cfe0ea" stroke-width="1.5"/>
+      <text x="${bx}" y="${by+6}" text-anchor="middle" font-family="PT Serif,Georgia,serif" font-style="italic" font-size="15" fill="#1d3a4a">${thought}</text>`; }
+  // cut-away front walls
+  s += poly([P(10,0), P(10,10), P(10,10,10), P(10,0,10)], "#c29a70") + poly([P(10,0,10), P(10,10,10), P(10.35,10,10), P(10.35,0,10)], "#ecd0aa");
+  s += poly([P(0,10), P(10,10), P(10,10,10), P(0,10,10)], "#b48c64") + poly([P(0,10,10), P(10,10,10), P(10,10.35,10), P(0,10.35,10)], "#e2c39c");
+  return svg(s);
+}
+const SIMS_THOUGHTS = ["f′(2) = ?", "f′(x) = ?", "f′(4) = ?", "v(3) = ?", "x<tspan dy=\"4\" font-size=\"10\">min</tspan><tspan dy=\"-4\"> = ?</tspan>"];
+
+// ---------- GTA-like: neon city at sunset ----------
+function sceneGta(){
+  const rnd = i => { const x = Math.sin(i * 91.7) * 43758.5453; return x - Math.floor(x); };
+  let far = "", near = "", win = "";
+  for(let i = 0; i < 14; i++){ const x = i * 30 - 6, hgt = 40 + rnd(i) * 50; far += `<rect x="${x}" y="${208 - hgt}" width="28" height="${hgt}" fill="#4a2058" opacity=".85"/>`; }
+  const bld = [[0,138,44],[42,168,36],[76,120,34],[108,160,40],[146,184,24],[256,178,30],[284,132,38],[320,162,30],[348,108,32],[378,150,30]];
+  bld.forEach(([x,y,wd], k) => {
+    near += `<rect x="${x}" y="${y}" width="${wd}" height="${222 - y}" fill="url(#g2-bld)"/>`;
+    near += `<rect x="${x < 200 ? x + wd - 2 : x}" y="${y}" width="2" height="${222 - y}" fill="#ff6aa8" opacity=".55"/>`;
+    near += `<rect x="${x}" y="${y}" width="${wd}" height="2" fill="#ff9a7a" opacity=".6"/>`;
+    if(k === 2 || k === 8) near += `<rect x="${x + wd/2 - 1}" y="${y - 16}" width="2" height="16" fill="#2c1646"/><circle cx="${x + wd/2}" cy="${y - 17}" r="2" fill="#ff3d3d"/>`;
+    for(let yy = y + 8; yy < 212; yy += 11) for(let xx = x + 5; xx < x + wd - 5; xx += 8)
+      if(rnd(xx * 3 + yy) < .38) win += `<rect x="${xx}" y="${yy}" width="3.5" height="5" fill="${rnd(xx + yy) < .25 ? "#7fe7ff" : "#ffcf6b"}" opacity=".85"/>`;
+  });
+  const palm = (x, s, f) => `<g transform="translate(${x} 224) scale(${f ? -s : s} ${s})">
+    <path d="M0 0 C4 -40 2 -84 15 -124" stroke="#12071c" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M2 -10 L6 -12 M3 -30 L7 -32 M3 -50 L7 -52 M5 -70 L9 -72 M8 -90 L12 -92" stroke="#2a1638" stroke-width="2"/>
+    <g fill="#12071c"><path d="M15 -124 C-10 -136 -38 -128 -52 -106 C-30 -120 -10 -122 15 -120Z"/><path d="M15 -124 C35 -144 62 -140 74 -120 C54 -130 36 -128 15 -120Z"/><path d="M15 -124 C1 -154 -24 -160 -42 -152 C-18 -150 -2 -140 13 -120Z"/><path d="M15 -124 C31 -156 54 -164 68 -154 C48 -152 31 -142 17 -120Z"/><path d="M15 -124 C25 -110 31 -90 27 -74 C21 -90 17 -106 13 -120Z"/></g>
+    <path d="M15 -124 C35 -144 62 -140 74 -120" stroke="#ff6aa8" stroke-width="1" fill="none" opacity=".6"/></g>`;
+  // original character leaning on the car, backlit
+  const guy = `<g transform="translate(118 268)">
+    <ellipse cx="0" cy="2" rx="14" ry="3.5" fill="#000" opacity=".5"/>
+    <path d="M-5 -30 L-7 0 M5 -30 L6 0" stroke="#1a1026" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-10 -30 L10 -30 L11 -58 Q0 -64 -11 -58Z" fill="#241634"/>
+    <path d="M-11 -58 Q0 -64 11 -58 L10 -30" stroke="#ff6aa8" stroke-width="1.4" fill="none"/>
+    <path d="M9 -56 Q18 -46 20 -36" stroke="#241634" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M-9 -56 Q-14 -46 -12 -36" stroke="#241634" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <rect x="-2.5" y="-66" width="5" height="5" fill="#3a2230"/>
+    <ellipse cx="0" cy="-73" rx="7.5" ry="8.5" fill="#3a2230"/>
+    <path d="M-7.5 -76 Q-7 -84 0 -84.5 Q7 -84 7.5 -76 L9 -76 Q0 -80 -7.5 -76Z" fill="#120818"/>
+    <rect x="-6.5" y="-75.5" width="13" height="3.4" rx="1.5" fill="#111"/><rect x="-5.5" y="-75" width="4" height="1.5" fill="#ff6aa8" opacity=".8"/>
+    <path d="M7.5 -76 Q9 -70 6 -66" stroke="#ff9a7a" stroke-width="1.2" fill="none"/>
+  </g>`;
+  return svg(`
+  <rect width="400" height="300" fill="url(#g-sky)"/>
+  <g fill="#fff">${[[40,30],[120,18],[300,26],[360,54],[210,40],[80,70],[250,14],[330,90]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1 + (i%3)*.4}" opacity="${.5 + (i%2)*.3}"/>`).join("")}</g>
+  <circle cx="200" cy="175" r="78" fill="#ff9a4a" opacity=".18"/>
+  <circle cx="200" cy="175" r="72" fill="url(#g-sun)"/>
+  <g clip-path="url(#g-sunclip)" fill="#a8305f"><rect x="120" y="168" width="160" height="2.5"/><rect x="120" y="180" width="160" height="4"/><rect x="120" y="194" width="160" height="6"/><rect x="120" y="209" width="160" height="8"/></g>
+  <path d="M0 210 L40 182 L80 196 L130 170 L170 192 L230 176 L280 194 L330 168 L370 188 L400 178 V224 H0Z" fill="url(#g2-mnt)"/>
+  ${far}
+  <rect y="150" width="400" height="74" fill="url(#g2-haze)"/>
+  ${near}${win}
+  <rect y="222" width="400" height="78" fill="#1c0d26"/>
+  <polygon points="-60,300 460,300 228,222 172,222" fill="#0f0716"/>
+  <polygon points="176,224 224,224 260,300 140,300" fill="url(#g2-refl)" opacity=".55"/>
+  <g fill="#ffd56a" opacity=".9"><polygon points="198.5,228 201.5,228 202,236 198,236"/><polygon points="197,246 203,246 204,258 196,258"/><polygon points="195,272 205,272 207,292 193,292"/></g>
+  <path d="M172 222 L-60 300 M228 222 L460 300" stroke="#ff9a4a" stroke-width="2" opacity=".7"/>
+  <g stroke="#ff3d8b" stroke-width="1" opacity=".35">${[0,1,2,3,4].map(k=>`<path d="M0 ${232+k*16} L${150-k*30} ${232+k*16} M${250+k*30} ${232+k*16} L400 ${232+k*16}"/>`).join("")}</g>
+  <rect x="20" y="214" width="3" height="10" fill="#1a0d26"/><rect x="377" y="214" width="3" height="10" fill="#1a0d26"/>
+  ${palm(40,1,false)}${palm(364,.92,true)}
+  <g transform="translate(212 262)">
+    <ellipse cx="0" cy="24" rx="70" ry="7" fill="#000" opacity=".55"/>
+    <ellipse cx="0" cy="34" rx="46" ry="5" fill="#ff3d8b" opacity=".25"/>
+    <path d="M-58 6 L-50 -12 Q-42 -24 -28 -27 L28 -27 Q42 -24 50 -12 L58 6 Z" fill="url(#g2-car)"/>
+    <path d="M-32 -25 L-23 -43 Q0 -47 23 -43 L32 -25Z" fill="#1d0a2c"/>
+    <path d="M-22 -41 Q0 -44 22 -41 L27 -28 H-27Z" fill="#6a3a8a" opacity=".55"/>
+    <path d="M-18 -40 L-8 -29" stroke="#fff" stroke-width="2" opacity=".35"/>
+    <rect x="-62" y="3" width="124" height="18" rx="5" fill="#c8205f"/>
+    <rect x="-54" y="7" width="26" height="6" rx="2.5" fill="#ff2a3a"/><rect x="28" y="7" width="26" height="6" rx="2.5" fill="#ff2a3a"/>
+    <ellipse cx="-41" cy="10" rx="20" ry="7" fill="#ff2a3a" opacity=".25"/><ellipse cx="41" cy="10" rx="20" ry="7" fill="#ff2a3a" opacity=".25"/>
+    <rect x="-13" y="8" width="26" height="8" rx="1" fill="#fff4ea"/><rect x="-9" y="10.5" width="18" height="3" fill="#1d0a2c" opacity=".6"/>
+    <path d="M-50 -10 Q0 -16 50 -10" stroke="#ffd0e4" stroke-width="1.4" fill="none" opacity=".7"/>
+    <rect x="-58" y="18" width="18" height="12" rx="3" fill="#0a0510"/><rect x="40" y="18" width="18" height="12" rx="3" fill="#0a0510"/>
+  </g>
+  ${guy}`);
+}
+
+// ---------- Minecraft-like: blocky world ----------
+function sceneMinecraft(){
+  const C = 25, heights = [7,7,6,6,6,7,7,8,8,8,6,5,5,6,6,7];
+  const blk = (X, Y, base, dark, light, extra = "") =>
+    `<rect x="${X}" y="${Y}" width="${C}" height="${C}" fill="${base}"/><rect x="${X}" y="${Y}" width="${C}" height="3" fill="${light}"/><rect x="${X}" y="${Y+C-3}" width="${C}" height="3" fill="${dark}"/>${extra}`;
+  let far = "", t = "";
+  [5,4,5,5,4,4,3,4,5,5,4,4,5,4,4,5].forEach((h, x) => {
+    for(let y = h; y < 9; y++) far += `<rect x="${x*C}" y="${y*C - 30}" width="${C}" height="${C}" fill="${y === h ? "#7fbf6a" : "#8fae9a"}" opacity=".55"/>`;
+  });
+  heights.forEach((h, x) => {
+    for(let y = h; y < 12; y++){
+      const X = x * C, Y = y * C;
+      if(x >= 7 && x <= 9 && y === h) { // water pool surface
+        t += `<rect x="${X}" y="${Y}" width="${C}" height="${C}" fill="#2f6fd8" opacity=".85"/><rect x="${X}" y="${Y}" width="${C}" height="4" fill="#6fa8ff"/><rect x="${X+4}" y="${Y+10}" width="8" height="2" fill="#8fc0ff" opacity=".7"/>`;
+        continue;
+      }
+      if(y === h){
+        t += blk(X, Y, "#8b5a2b", "#6e4520", "#a06a35",
+          `<rect x="${X}" y="${Y}" width="${C}" height="8" fill="#6abe30"/><rect x="${X}" y="${Y}" width="${C}" height="3" fill="#86d64a"/><rect x="${X+4}" y="${Y+8}" width="5" height="4" fill="#6abe30"/><rect x="${X+15}" y="${Y+8}" width="4" height="6" fill="#5aa02c"/><rect x="${X+10}" y="${Y+14}" width="4" height="4" fill="#73481f"/>`);
+      } else if(y <= h + 1){
+        t += blk(X, Y, "#8b5a2b", "#6e4520", "#9c6a37", `<rect x="${X+4}" y="${Y+6}" width="5" height="5" fill="#73481f"/><rect x="${X+15}" y="${Y+14}" width="5" height="5" fill="#a87545"/>`);
+      } else {
+        const ore = (x === 4 && y === 10) || (x === 12 && y === 9) || (x === 14 && y === 11);
+        const coal = (x === 8 && y === 11) || (x === 1 && y === 11) || (x === 11 && y === 10);
+        const cave = (x === 2 || x === 3) && (y === 9);
+        if(cave){ t += `<rect x="${X}" y="${Y}" width="${C}" height="${C}" fill="#1e1e1e"/><rect x="${X}" y="${Y}" width="${C}" height="4" fill="#2b2b2b"/>`; continue; }
+        t += blk(X, Y, "#7d7d7d", "#626262", "#959595", `<rect x="${X+3}" y="${Y+5}" width="6" height="5" fill="#6b6b6b"/><rect x="${X+14}" y="${Y+13}" width="7" height="5" fill="#8f8f8f"/>`);
+        if(ore) t += `<rect x="${X+5}" y="${Y+5}" width="5" height="5" fill="#5ef2e5"/><rect x="${X+14}" y="${Y+8}" width="5" height="5" fill="#9ffaf2"/><rect x="${X+9}" y="${Y+15}" width="5" height="5" fill="#3fc9bf"/>`;
+        if(coal) t += `<rect x="${X+6}" y="${Y+6}" width="5" height="5" fill="#1d1d1d"/><rect x="${X+14}" y="${Y+13}" width="5" height="5" fill="#1d1d1d"/><rect x="${X+12}" y="${Y+5}" width="3" height="3" fill="#2a2a2a"/>`;
+      }
+    }
+  });
+  // water body below surface
+  for(let x = 7; x <= 9; x++) t += `<rect x="${x*C}" y="${(heights[x]+1)*C}" width="${C}" height="${C}" fill="#2558b8" opacity=".9"/>`;
+  t += `<rect x="0" y="125" width="400" height="175" fill="url(#m2-shade)" opacity=".55"/>`;
+  // torch in cave
+  t += `<circle cx="80" cy="240" r="34" fill="url(#m2-torch)"/><rect x="77" y="236" width="5" height="12" fill="#7a5230"/><rect x="76" y="230" width="7" height="7" fill="#ffcf5a"/><rect x="78" y="231" width="3" height="3" fill="#fff6c0"/>`;
+  const tree = (cx, base, tall = 3) => {
+    let s = "";
+    for(let i = 1; i <= tall; i++) s += blk(cx*C, (base-i)*C, "#6b4a2b", "#4f3520", "#7d5833", `<rect x="${cx*C+6}" y="${(base-i)*C}" width="4" height="${C}" fill="#5a3d22"/><rect x="${cx*C+15}" y="${(base-i)*C+8}" width="3" height="10" fill="#5a3d22"/>`);
+    [[-2,-tall-1],[-1,-tall-1],[0,-tall-1],[1,-tall-1],[2,-tall-1],[-2,-tall-2],[-1,-tall-2],[0,-tall-2],[1,-tall-2],[2,-tall-2],[-1,-tall-3],[0,-tall-3],[1,-tall-3]].forEach(([dx,dy]) =>
+      s += blk((cx+dx)*C, (base+dy)*C, "#3f8f2a", "#2f6e1f", "#56a83a", `<rect x="${(cx+dx)*C+4}" y="${(base+dy)*C+5}" width="7" height="7" fill="#357a23"/><rect x="${(cx+dx)*C+15}" y="${(base+dy)*C+14}" width="5" height="5" fill="#4a9a32"/>`));
+    return s;
+  };
+  // blocky explorer (original): ginger hair, orange hoodie, purple trousers
+  const hero = (() => {
+    const m = [
+      "..hhhh..",".hhhhhh.",".hsssss.",".wessew.",".ssssss.",".ssmmss.","..ssss..",
+      ".oooooo.","ooOOOOoo","ooOOOOoo","soOOOOos","soOOOOos","s.oooo.s",
+      "..pppp..","..pp.pp.","..pp.pp.","..pp.pp.","..bb.bb.",".bbb.bbb"
+    ];
+    const pal = {h:"#c8642b",s:"#e9b48a",e:"#2a1a12",w:"#ffffff",m:"#a0503a",o:"#e8762b",O:"#f08f45",p:"#5a3a7a",b:"#4a3020"};
+    // tool in hand
+    return `<g>${PX(m, pal, 3.4, 260, 86)}<rect x="289" y="114" width="3.4" height="20" fill="#7a5230"/><rect x="282" y="110" width="17" height="4" fill="#8ff3ee"/><rect x="280" y="113" width="4" height="4" fill="#1d8c86"/><rect x="297" y="113" width="4" height="4" fill="#1d8c86"/></g>`;
+  })();
+  return svg(`
+  <rect width="400" height="300" fill="url(#m2-sky)"/>
+  <rect x="302" y="26" width="42" height="42" fill="#fff6b0"/><rect x="294" y="18" width="58" height="58" fill="#fff6b0" opacity=".2"/><rect x="286" y="10" width="74" height="74" fill="#fff6b0" opacity=".1"/>
+  <g fill="#fff" opacity=".95"><rect x="30" y="44" width="100" height="18"/><rect x="50" y="34" width="50" height="10"/><rect x="200" y="70" width="90" height="16"/><rect x="220" y="60" width="40" height="10"/></g>
+  <g fill="#e6eef8" opacity=".9"><rect x="30" y="58" width="100" height="4"/><rect x="200" y="82" width="90" height="4"/></g>
+  ${far}
+  ${tree(2, 6)}${tree(13, 5, 4)}${t}
+  <g fill="#e84a5f"><rect x="155" y="167" width="5" height="5"/><rect x="152" y="164" width="3" height="3"/><rect x="160" y="164" width="3" height="3"/></g><rect x="157" y="172" width="2" height="3" fill="#3a8a2a"/>
+  <g fill="#ffd23f"><rect x="355" y="142" width="5" height="5"/></g><rect x="357" y="147" width="2" height="3" fill="#3a8a2a"/>
+  ${hero}`);
+}
+
+// ---------- FNAF-like: night shift office ----------
+function sceneFnaf(){
+  const guard = `<g transform="translate(250 196)">
+    <path d="M-30 0 Q-30 -40 0 -44 Q30 -40 30 0Z" fill="url(#f2-uniform)"/>
+    <path d="M-6 -42 L0 -30 L6 -42" fill="#d9d4cc"/><path d="M-2 -34 L0 -10 L2 -34Z" fill="#1a1a2a"/>
+    <path d="M-14 -36 L-10 -28 L-16 -24Z" fill="#c9a24a"/><circle cx="-13" cy="-28" r="3" fill="#e8c46a"/>
+    <path d="M24 -26 Q34 -10 22 4" stroke="#2b3d6e" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M-24 -26 Q-30 -12 -18 0" stroke="#2b3d6e" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <rect x="-5" y="-52" width="10" height="9" fill="#e8b996"/>
+    <ellipse cx="0" cy="-64" rx="14" ry="15.5" fill="#f0c4a0"/>
+    <ellipse cx="-14" cy="-63" rx="2.6" ry="3.6" fill="#e8b996"/><ellipse cx="14" cy="-63" rx="2.6" ry="3.6" fill="#e8b996"/>
+    <path d="M-14 -70 Q-15 -82 0 -83 Q15 -82 14 -70 L19 -69 Q20 -73 15 -74 Q14 -88 0 -88 Q-14 -88 -15 -74 Q-20 -73 -19 -69Z" fill="#1f2b4f"/>
+    <rect x="-16" y="-74" width="32" height="5" fill="#2a3a6a"/><circle cx="0" cy="-77" r="3" fill="#c9a24a"/>
+    <path d="M-9 -63 L-3 -66 M9 -63 L3 -66" stroke="#3a2a1a" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="-5" cy="-59" rx="2.4" ry="3" fill="#fff"/><ellipse cx="5" cy="-59" rx="2.4" ry="3" fill="#fff"/>
+    <circle cx="-5.6" cy="-58.6" r="1.4" fill="#1a1a1a"/><circle cx="4.4" cy="-58.6" r="1.4" fill="#1a1a1a"/>
+    <ellipse cx="0" cy="-51" rx="3" ry="2" fill="#7a3a2a"/>
+    <path d="M-12 -56 q-2 4 0 6" stroke="#a7d4ff" stroke-width="1.6" fill="none" opacity=".8"/>
+    <g transform="translate(-26 -4) rotate(-30)"><rect x="-4" y="-4" width="26" height="9" rx="3" fill="#4a4a4a"/><rect x="20" y="-6" width="7" height="13" rx="2" fill="#6a6a6a"/><rect x="26" y="-5" width="2" height="11" fill="#fff6d8"/></g>
+  </g>`;
+  return svg(`
+  <rect width="400" height="300" fill="#0b0909"/>
+  <rect width="400" height="205" fill="url(#f2-wall)"/>
+  <g>${Array.from({length:20},(_,i)=>`<rect x="${i*20}" y="150" width="10" height="10" fill="#e8e2d8" opacity=".14"/><rect x="${i*20+10}" y="160" width="10" height="10" fill="#e8e2d8" opacity=".14"/>`).join("")}</g>
+  <rect y="148" width="400" height="2" fill="#5a1a1a" opacity=".7"/><rect y="170" width="400" height="2" fill="#5a1a1a" opacity=".7"/>
+  <rect y="205" width="400" height="95" fill="url(#f-floor)"/>
+  <rect y="205" width="400" height="95" fill="#000" opacity=".35"/>
+  <!-- left doorway -->
+  <rect x="14" y="40" width="78" height="165" fill="#000"/>
+  <rect x="10" y="36" width="86" height="6" fill="#2e2424"/><rect x="10" y="36" width="6" height="169" fill="#2e2424"/><rect x="90" y="36" width="6" height="169" fill="#2e2424"/>
+  <rect x="16" y="40" width="72" height="18" fill="#2a2a2a"/><g stroke="#3a3a3a" stroke-width="1">${[0,1,2,3,4,5,6,7].map(i=>`<line x1="${18+i*9}" y1="40" x2="${18+i*9}" y2="58"/>`).join("")}</g>
+  <circle cx="44" cy="106" r="16" fill="url(#f-glow)" opacity=".55"/><circle cx="62" cy="106" r="16" fill="url(#f-glow)" opacity=".55"/>
+  <circle cx="44" cy="106" r="2.8" fill="#fff"/><circle cx="62" cy="106" r="2.8" fill="#fff"/>
+  <rect x="102" y="104" width="16" height="46" rx="3" fill="#2e2424" stroke="#3a3030"/>
+  <circle cx="110" cy="117" r="5" fill="#ff2040"/><circle cx="110" cy="117" r="12" fill="#ff2040" opacity=".22"/><circle cx="110" cy="137" r="5" fill="#e8e2d8"/>
+  <!-- ceiling lamp -->
+  <rect x="236" y="0" width="2" height="14" fill="#3a3030"/><path d="M222 14 H252 L246 22 H228Z" fill="#3a3030"/>
+  <polygon points="228,22 246,22 330,205 144,205" fill="url(#f2-lamp)"/>
+  <!-- wall clock, posters, drawings -->
+  <circle cx="176" cy="54" r="20" fill="#e8e2d8"/><circle cx="176" cy="54" r="20" fill="none" stroke="#3a2e2e" stroke-width="4"/>
+  <g stroke="#3a2e2e" stroke-width="1.5"><line x1="176" y1="38" x2="176" y2="41"/><line x1="176" y1="67" x2="176" y2="70"/><line x1="160" y1="54" x2="163" y2="54"/><line x1="189" y1="54" x2="192" y2="54"/></g>
+  <path d="M176 54 V40 M176 54 L184 55" stroke="#1b1515" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="rotate(-4 316 74)"><rect x="294" y="40" width="46" height="62" fill="#3b2e22"/><rect x="298" y="44" width="38" height="54" fill="#4a3a28"/><polygon points="317,56 322,70 337,70 325,79 329,93 317,85 305,93 309,79 297,70 312,70" fill="#c8a24a" opacity=".7"/></g>
+  <g transform="rotate(5 362 112)"><rect x="350" y="96" width="26" height="32" fill="#d9d4cc" opacity=".8"/><circle cx="363" cy="108" r="6" fill="none" stroke="#c8102e" stroke-width="1.5"/><path d="M356 122 h14" stroke="#3a6aaa" stroke-width="1.5"/></g>
+  <g transform="rotate(-6 130 78)"><rect x="122" y="66" width="22" height="26" fill="#d9d4cc" opacity=".75"/><path d="M126 86 l4 -10 l4 6 l3 -4 l4 8" stroke="#3a8a3a" stroke-width="1.4" fill="none"/></g>
+  <!-- guard behind the desk -->
+  ${guard}
+  <!-- desk -->
+  <rect x="104" y="190" width="292" height="16" fill="#4a3628"/><rect x="104" y="190" width="292" height="3" fill="#5e4636"/>
+  <rect x="112" y="206" width="276" height="74" fill="#241a12"/><rect x="112" y="206" width="276" height="6" fill="#000" opacity=".3"/>
+  <!-- monitors -->
+  <g><rect x="122" y="128" width="84" height="64" rx="7" fill="#2f2f2f"/><rect x="122" y="128" width="84" height="64" rx="7" fill="none" stroke="#444" stroke-width="2"/>
+    <rect x="130" y="135" width="68" height="46" rx="4" fill="url(#f-scan)"/><rect x="130" y="135" width="68" height="46" rx="4" fill="url(#f2-screen)"/>
+    <text x="135" y="147" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#9fe39f">CAM 2B</text>
+    <path d="M134 176 L152 158 L176 158 L194 176" stroke="#9fe39f" stroke-width="1" fill="none" opacity=".5"/><circle cx="164" cy="166" r="3" fill="#9fe39f" opacity=".35"/>
+    <rect x="156" y="192" width="16" height="4" fill="#2a2a2a"/></g>
+  <g><rect x="320" y="132" width="72" height="58" rx="7" fill="#2f2f2f"/><rect x="327" y="139" width="58" height="40" rx="4" fill="url(#f-scan)"/><rect x="327" y="139" width="58" height="40" rx="4" fill="url(#f2-screen)"/>
+    <text x="331" y="151" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#9fe39f">CAM 1A</text><circle cx="377" cy="147" r="3" fill="#ff3b3b"/></g>
+  <!-- desk clutter: cup, papers, phone, fan -->
+  <rect x="216" y="178" width="12" height="13" rx="2" fill="#e8e2d8"/><path d="M228 181 q5 0 5 4 q0 4 -5 4" stroke="#e8e2d8" stroke-width="2" fill="none"/><path d="M220 174 q2 -4 0 -7 M224 174 q2 -4 0 -7" stroke="#e8e2d8" stroke-width="1" fill="none" opacity=".5"/>
+  <g transform="rotate(-8 292 188)"><rect x="276" y="182" width="30" height="8" fill="#d9d4cc"/><rect x="280" y="180" width="30" height="8" fill="#e8e2d8"/></g>
+  <rect x="236" y="182" width="20" height="9" rx="2" fill="#5a1a1a"/><rect x="238" y="178" width="16" height="5" rx="2" fill="#7a2a2a"/>
+  <!-- flashlight beam toward the doorway -->
+  <polygon points="226,192 238,182 96,90 76,150" fill="url(#f-beam)"/>
+  <rect width="400" height="300" fill="url(#f-vig)"/>`);
+}
+
+// ---------- Dota-like: fantasy arena ----------
+function sceneDota(){
+  const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  let trees = "";
+  const pts = [];
+  for(let i = 0; i < 90; i++){
+    const x = rnd(i) * 430 - 15, y = rnd(i + 99) * 330 - 15;
+    const d = y - x * 0.75;
+    if(Math.abs(d) < 40) continue;
+    if(Math.abs((x - 40) * 0.75 + (y - 270)) < 30 && x > 10 && x < 390) continue;
+    if(Math.hypot(x - 58, y - 250) < 46 || Math.hypot(x - 344, y - 52) < 46) continue;
+    pts.push([x, y, d < 0, 9 + rnd(i + 7) * 9]);
+  }
+  pts.sort((a, b) => a[1] - b[1]).forEach(([x, y, dire, r]) => {
+    trees += `<ellipse cx="${x + 4}" cy="${y + r * .7}" rx="${r}" ry="${r * .45}" fill="#000" opacity=".35"/>`;
+    trees += dire
+      ? `<rect x="${x - 1.5}" y="${y}" width="3" height="${r * .8}" fill="#2a1612"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3e2420"/><circle cx="${x - 3}" cy="${y - 3}" r="${r * .62}" fill="#5c3530"/><circle cx="${x - 4}" cy="${y - 5}" r="${r * .28}" fill="#7a4a3a"/>`
+      : `<rect x="${x - 1.5}" y="${y}" width="3" height="${r * .8}" fill="#2a1a10"/><circle cx="${x}" cy="${y}" r="${r}" fill="#1f4a1c"/><circle cx="${x - 3}" cy="${y - 3}" r="${r * .62}" fill="#33702b"/><circle cx="${x - 4}" cy="${y - 5}" r="${r * .28}" fill="#58a046"/>`;
+  });
+  const creep = (x, y, team) => {
+    const c = team ? "#7fc95a" : "#d0553f", d = team ? "#3f7a2a" : "#7a2a1f";
+    return `<g transform="translate(${x} ${y})"><ellipse cy="5" rx="5" ry="2" fill="#000" opacity=".4"/><rect x="-3" y="-4" width="6" height="8" rx="2" fill="${d}"/><circle cy="-6" r="3.2" fill="${c}"/><path d="M3 -2 L${team ? 8 : -8} -8" stroke="#ccc" stroke-width="1.4"/></g>`;
+  };
+  // original hooded mage hero with glowing staff
+  const mage = `<g transform="translate(178 176)">
+    <ellipse cx="0" cy="4" rx="16" ry="5" fill="url(#d2-shadow)"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#8fd16a" stroke-width="1.4" opacity=".7"/>
+    <path d="M-12 2 Q-10 -18 0 -24 Q10 -18 12 2Z" fill="#2e4a8a"/>
+    <path d="M-12 2 Q-6 -4 0 2 Q6 -4 12 2" fill="#22386a"/>
+    <path d="M-6 -16 L0 -2 L6 -16" stroke="#d4a73a" stroke-width="1.6" fill="none"/>
+    <path d="M-9 -24 Q0 -40 9 -24 Q8 -18 0 -17 Q-8 -18 -9 -24Z" fill="#3a5aa8"/>
+    <ellipse cx="0" cy="-23" rx="5" ry="4.5" fill="#1a1a2a"/>
+    <circle cx="-2" cy="-23.5" r="1" fill="#9fe8ff"/><circle cx="2" cy="-23.5" r="1" fill="#9fe8ff"/>
+    <path d="M14 6 L19 -36" stroke="#7a5230" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="19.6" cy="-39" r="11" fill="url(#d2-staff)"/><circle cx="19.6" cy="-39" r="3.6" fill="#e6fbff"/>
+    <path d="M10 -8 Q14 -12 16 -18" stroke="#2e4a8a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>`;
+  return svg(`
+  <rect width="400" height="300" fill="url(#d2-grass)"/>
+  <polygon points="0,0 400,0 400,300" fill="url(#d2-ash)"/>
+  <polygon points="0,0 400,0 400,300" fill="#5a1a10" opacity=".18"/>
+  <polygon points="0,0 0,300 400,300" fill="#2a6a1a" opacity=".12"/>
+  <path d="M40 270 L360 30" stroke="#5a4a30" stroke-width="20" stroke-linecap="round"/>
+  <path d="M40 270 L360 30" stroke="#7a6644" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 10" opacity=".6"/>
+  <path d="M-20 -14 C110 110 270 170 420 314" stroke="#3a3428" stroke-width="50" fill="none" opacity=".7"/>
+  <path d="M-20 -14 C110 110 270 170 420 314" stroke="url(#d2-river)" stroke-width="40" fill="none"/>
+  <path d="M-20 -14 C110 110 270 170 420 314" stroke="#7fd0f0" stroke-width="2" fill="none" stroke-dasharray="14 22" opacity=".55"/>
+  <path d="M-20 -6 C110 118 270 178 420 322" stroke="#9fe0ff" stroke-width="1.2" fill="none" stroke-dasharray="6 30" opacity=".45"/>
+  ${trees}
+  <circle cx="58" cy="250" r="60" fill="url(#d-rad)"/>
+  <g transform="translate(58 252)"><ellipse cy="18" rx="30" ry="9" fill="#cfe9c0" opacity=".35"/><rect x="-24" y="10" width="48" height="10" rx="3" fill="#bcd6a8"/><polygon points="0,-38 15,-8 9,18 -9,18 -15,-8" fill="#e6f7da"/><polygon points="0,-38 15,-8 0,-2" fill="#ffffff" opacity=".7"/><polygon points="-15,-8 -28,4 -11,18" fill="#a9d99a"/><polygon points="15,-8 28,4 11,18" fill="#8fc77f"/></g>
+  <circle cx="344" cy="52" r="60" fill="url(#d-dire)"/>
+  <g transform="translate(344 52)"><ellipse cy="20" rx="30" ry="9" fill="#2a0f0f" opacity=".6"/><polygon points="0,-34 10,-10 24,-18 18,12 -18,12 -24,-18 -10,-10" fill="#2a0f0f"/><polygon points="0,-34 10,-10 0,-6" fill="#4a1a1a"/><circle cy="-2" r="8" fill="#ff5a3a"/><circle cy="-2" r="4" fill="#ffd0a0"/><polygon points="-18,12 18,12 14,24 -14,24" fill="#1a0808"/></g>
+  <g transform="translate(130 203)"><ellipse cy="4" rx="10" ry="3.5" fill="#000" opacity=".4"/><rect x="-7" y="-22" width="14" height="25" fill="#c9d8b8"/><rect x="-7" y="-22" width="5" height="25" fill="#e6f0d8"/><polygon points="-10,-22 10,-22 0,-36" fill="#8fd16a"/><circle cy="-38" r="3" fill="#d8ffb0"/></g>
+  <g transform="translate(272 97)"><ellipse cy="4" rx="10" ry="3.5" fill="#000" opacity=".4"/><rect x="-7" y="-22" width="14" height="25" fill="#4a2a24"/><rect x="2" y="-22" width="5" height="25" fill="#2a1612"/><polygon points="-10,-22 10,-22 0,-36" fill="#e7624f"/><circle cy="-38" r="3" fill="#ffb080"/></g>
+  ${creep(190,136,true)}${creep(198,128,true)}${creep(184,128,true)}
+  ${creep(220,116,false)}${creep(228,124,false)}${creep(214,108,false)}
+  <path d="M204 126 l6 -4 M206 118 l4 2" stroke="#ffe9a0" stroke-width="1.2" opacity=".8"/>
+  ${mage}
+  <rect width="400" height="300" fill="none" stroke="#d4a73a" stroke-opacity=".4" stroke-width="6"/>`);
+}
+
+const SCENES = { sims: sceneSims(), gta: sceneGta(), minecraft: sceneMinecraft(), fnaf: sceneFnaf(), dota: sceneDota() };
+
+// ---------- Result items (one per tier: 5, 4, 3, 2, 0–1) ----------
+const I = (body) => svg(body, "0 0 120 120", "item-svg");
+
+const MC = {
+  pick: ["............","...ddddd....","..dcccccdd..",".d.....bccd.","......b..cd.",".....b...cd.","....b.....d.","...b........","..b.........",".b..........","............","............"],
+  bow:  ["......bb....",".....b..s...","....b...s...","...b....s...","...b....s...","..baaaaaaaap","..b.....s...","...b....s...","...b....s...","....b...s...",".....b..s...","......bb...."],
+  shield:["............","..oooooooo..","..oggggggo..","..oggddggo..","..ogdggdgo..","..oggddggo..","..oggggggo..","..oggggggo..","...oggggo...","....oggo....",".....oo.....","............"],
+  wheat:[".....y......","....yYy.....","....yYy..y..",".y...g..yYy.","yYy..g..yYy.","yYy..g...g..",".g...g...g..",".g...g..g...","..g..g..g...","...g.g.g....","....ggg.....",".....g......"],
+  boom: [".....r......","..r..o..r...","...rooor....",".r.oyyyo.r..","..oyywyyo...","rooywwwyoor.","..oyywyyo...",".r.oyyyo.r..","...rooor....","..r..o..r...",".....r......","............"]
+};
+const MCP = {c:"#8ff3ee",d:"#1d8c86",b:"#7a5230",s:"#e6e6e6",a:"#bdbdbd",p:"#7a7a7a",o:"#3a3a3a",g:"#d4d4d4",y:"#e8c25a",Y:"#b0892e",w:"#ffffff",r:"#d62b1f"};
+Object.assign(MCP, {});
+const mcItem = (m, pal) => I(PX(m, pal, 8, 12, 12));
+
+const ITEMS = {
+  sims: [
+    I(`<ellipse cx="60" cy="98" rx="30" ry="5" fill="#000" opacity=".12"/><polygon points="36,96 84,96 76,80 44,80" fill="#8a5a3b"/><circle cx="60" cy="52" r="30" fill="url(#s-ball)"/><ellipse cx="50" cy="40" rx="9" ry="6" fill="#fff" opacity=".6"/><circle cx="70" cy="62" r="2" fill="#fff" opacity=".8"/><circle cx="58" cy="66" r="1.5" fill="#fff" opacity=".7"/>`),
+    I(`<ellipse cx="60" cy="90" rx="42" ry="9" fill="#1f1f1f"/><rect x="38" y="34" width="44" height="56" rx="5" fill="#2b2b2b"/><rect x="38" y="70" width="44" height="9" fill="#c0392b"/><ellipse cx="60" cy="34" rx="22" ry="5" fill="#3a3a3a"/>`),
+    I(`<path d="M60 112 C58 94 63 82 60 64" stroke="#3b8b3b" stroke-width="4" fill="none"/><ellipse cx="72" cy="90" rx="10" ry="4" transform="rotate(-30 72 90)" fill="#4caf50"/><ellipse cx="49" cy="82" rx="9" ry="4" transform="rotate(30 49 82)" fill="#4caf50"/><circle cx="60" cy="50" r="18" fill="#e2334a"/><path d="M60 50 m-8 0 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -14" stroke="#9e1628" stroke-width="3" fill="none"/>`),
+    I(`<polygon points="26,46 60,32 94,46 60,60" fill="#e0b277"/><polygon points="26,46 60,60 60,100 26,86" fill="#c48f52"/><polygon points="60,60 94,46 94,86 60,100" fill="#ad7a40"/><polygon points="40,40 74,54 80,52 46,38" fill="#f2d7a6"/><rect x="66" y="70" width="18" height="10" fill="#fff" opacity=".85" transform="skewY(-22)"/>`),
+    I(`<rect y="70" width="120" height="50" fill="#5cc8f0"/><path d="M0 72 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#bff0ff" stroke-width="3" fill="none"/><circle cx="60" cy="62" r="28" fill="none" stroke="#fff" stroke-width="14"/><circle cx="60" cy="62" r="28" fill="none" stroke="#e74c3c" stroke-width="14" stroke-dasharray="22 22"/><circle cx="60" cy="62" r="21" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>`)
+  ],
+  gta: [
+    I(`<path d="M14 46 H106" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M16 46 H54 Q56 74 36 76 Q16 76 16 46Z" fill="url(#g-lens)" stroke="#111" stroke-width="4"/><path d="M66 46 H104 Q104 76 84 76 Q64 74 66 46Z" fill="url(#g-lens)" stroke="#111" stroke-width="4"/><path d="M24 52 L34 52 M74 52 L84 52" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`),
+    I(`<ellipse cx="60" cy="88" rx="50" ry="5" fill="#000" opacity=".3"/><path d="M10 76 L14 64 Q20 56 34 54 L46 42 Q52 38 64 38 L78 40 Q90 48 96 56 L108 60 Q112 66 110 76 Z" fill="#ff3d8b"/><path d="M48 44 Q54 41 62 41 L64 54 H40Z M68 41 L76 43 Q84 48 88 54 H68Z" fill="#2a0f3a"/><rect x="100" y="64" width="8" height="4" fill="#ffd23f"/><circle cx="32" cy="78" r="11" fill="#0a0510"/><circle cx="32" cy="78" r="5" fill="#9a9aa8"/><circle cx="90" cy="78" r="11" fill="#0a0510"/><circle cx="90" cy="78" r="5" fill="#9a9aa8"/>`),
+    I(`<g fill="none" stroke="#fff4ea" stroke-width="5"><circle cx="30" cy="76" r="20"/><circle cx="92" cy="76" r="20"/></g><g stroke="#ff3d8b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 76 L52 50 H82 L92 76 M52 50 L62 76 L82 50 M62 76 H30 M48 40 H58 M82 50 L78 36 H88"/></g><circle cx="62" cy="76" r="4" fill="#fff4ea"/>`),
+    I(`<g transform="rotate(-12 60 70)"><rect x="30" y="50" width="18" height="52" rx="4" fill="#d63a2f"/><rect x="51" y="46" width="18" height="56" rx="4" fill="#e8483c"/><rect x="72" y="50" width="18" height="52" rx="4" fill="#d63a2f"/><rect x="28" y="72" width="64" height="9" fill="#222"/><path d="M60 46 C60 32 72 30 76 22" stroke="#e8d7b0" stroke-width="3" fill="none"/></g><g transform="translate(78 20)"><polygon points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3" fill="#ffd23f"/><circle r="3" fill="#fff"/></g>`),
+    I(`<path d="M16 26 H104 Q110 26 110 32 V72 Q110 78 104 78 H52 L32 98 L36 78 H16 Q10 78 10 72 V32 Q10 26 16 26Z" fill="#fff4ea"/><circle cx="40" cy="52" r="7" fill="#ff3d8b"/><circle cx="60" cy="52" r="7" fill="#ff3d8b"/><circle cx="80" cy="52" r="7" fill="#ff3d8b"/>`)
+  ],
+  minecraft: [
+    mcItem(MC.pick, {c:"#8ff3ee",d:"#1d8c86",b:"#7a5230"}),
+    mcItem(MC.bow, {b:"#7a5230",s:"#e6e6e6",a:"#bdbdbd",p:"#7a7a7a"}),
+    mcItem(MC.shield, {o:"#3a3a3a",g:"#d4d4d4",d:"#8a8a8a"}),
+    mcItem(MC.wheat, {y:"#e8c25a",Y:"#b0892e",g:"#6f9a2e"}),
+    mcItem(MC.boom, {w:"#ffffff",y:"#ffd23f",o:"#ff8a1f",r:"#d62b1f"})
+  ],
+  fnaf: [
+    I(`<circle cx="60" cy="60" r="44" fill="#7dd87d" opacity=".12"/><circle cx="60" cy="60" r="36" fill="#1a1414" stroke="#dcd6cd" stroke-width="4"/><g stroke="#dcd6cd" stroke-width="3" stroke-linecap="round"><path d="M60 28 V34 M60 86 V92 M28 60 H34 M86 60 H92"/></g><path d="M60 60 V36 M60 60 V80" stroke="#7dd87d" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#7dd87d"/>`),
+    I(`<rect x="53" y="60" width="14" height="44" rx="5" fill="#222"/><rect x="50" y="58" width="20" height="8" rx="2" fill="#777"/><circle cx="60" cy="40" r="22" fill="#4a4a4a"/><g stroke="#2b2b2b" stroke-width="2"><path d="M42 34 H78 M40 42 H80 M44 50 H76 M52 20 V60 M60 18 V62 M68 20 V60"/></g><ellipse cx="52" cy="30" rx="6" ry="4" fill="#fff" opacity=".25"/>`),
+    I(`<polygon points="60,108 18,30 102,30" fill="#f5c26b"/><path d="M14 30 Q60 14 106 30 L102 38 Q60 24 18 38Z" fill="#c98a3a"/><g fill="#c0392b"><circle cx="48" cy="48" r="8"/><circle cx="72" cy="52" r="7"/><circle cx="60" cy="78" r="7"/></g><g fill="#fff3c4" opacity=".7"><circle cx="40" cy="62" r="2"/><circle cx="82" cy="40" r="2"/><circle cx="66" cy="66" r="2"/></g>`),
+    I(`<g transform="rotate(-35 60 60)"><rect x="56" y="4" width="8" height="58" fill="#6b4226"/><rect x="53" y="0" width="14" height="12" rx="2" fill="#3a2414"/><path d="M60 54 C40 50 34 66 40 76 C30 84 34 104 52 104 C60 104 62 98 60 98 C58 98 60 104 68 104 C86 104 90 84 80 76 C86 66 80 50 60 54Z" fill="#c0392b"/><rect x="50" y="74" width="20" height="4" fill="#222"/><rect x="50" y="84" width="20" height="5" fill="#ddd"/><g stroke="#eee" stroke-width=".8"><path d="M58 10 V86 M62 10 V86"/></g></g>`),
+    I(`<path d="M30 62 H90 L82 104 H38Z" fill="#e7a0b5"/><g stroke="#cf7c96" stroke-width="3"><path d="M44 64 L46 104 M60 64 V104 M76 64 L74 104"/></g><path d="M26 64 Q24 50 38 48 Q40 34 56 36 Q64 24 76 34 Q92 34 92 48 Q100 54 94 64Z" fill="#bdf0dc"/><g fill="#ff6fa1"><rect x="44" y="46" width="6" height="2" transform="rotate(30 47 47)"/><rect x="66" y="42" width="6" height="2" transform="rotate(-20 69 43)"/></g><g fill="#ffd23f"><rect x="58" y="52" width="6" height="2"/><rect x="78" y="52" width="6" height="2" transform="rotate(40 81 53)"/></g>`)
+  ],
+  dota: [
+    I(`<circle cx="60" cy="60" r="46" fill="none" stroke="#d4a73a" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/><circle cx="60" cy="32" r="16" fill="#4fb3ff"/><circle cx="60" cy="32" r="22" fill="url(#d-orb)" opacity=".35"/><circle cx="36" cy="76" r="16" fill="#c07bff"/><circle cx="36" cy="76" r="22" fill="url(#d-orb)" opacity=".35"/><circle cx="84" cy="76" r="16" fill="#ff9a3a"/><circle cx="84" cy="76" r="22" fill="url(#d-orb)" opacity=".35"/><g fill="#fff" opacity=".7"><circle cx="55" cy="27" r="4"/><circle cx="31" cy="71" r="4"/><circle cx="79" cy="71" r="4"/></g>`),
+    I(`<g transform="rotate(40 60 60)"><polygon points="60,6 68,22 66,70 54,70 52,22" fill="#cfd8e3"/><polygon points="60,6 68,22 66,70 60,70" fill="#9aa7b6"/><rect x="44" y="70" width="32" height="6" fill="#d4a73a"/><rect x="56" y="76" width="8" height="24" fill="#5a3a2a"/></g><g transform="rotate(-40 60 60)"><polygon points="60,6 68,22 66,70 54,70 52,22" fill="#cfd8e3"/><polygon points="60,6 68,22 66,70 60,70" fill="#9aa7b6"/><rect x="44" y="70" width="32" height="6" fill="#d4a73a"/><rect x="56" y="76" width="8" height="24" fill="#5a3a2a"/></g>`),
+    I(`<g fill="none" stroke="#7d8790" stroke-width="4"><ellipse cx="28" cy="16" rx="6" ry="4"/><ellipse cx="34" cy="26" rx="4" ry="6"/><ellipse cx="40" cy="36" rx="6" ry="4"/><ellipse cx="46" cy="46" rx="4" ry="6"/></g><path d="M50 54 C64 70 70 86 62 98 C54 108 36 104 34 90" stroke="#aeb7c0" stroke-width="9" fill="none" stroke-linecap="round"/><polygon points="26,94 40,80 42,98" fill="#aeb7c0"/>`),
+    I(`<circle cx="56" cy="70" r="32" fill="#2b2b2b"/><ellipse cx="44" cy="58" rx="10" ry="7" fill="#fff" opacity=".18"/><rect x="66" y="34" width="16" height="12" rx="2" transform="rotate(35 74 40)" fill="#555"/><path d="M80 34 C88 26 92 20 98 18" stroke="#c9b48a" stroke-width="3" fill="none"/><g transform="translate(100 16)"><polygon points="0,-9 3,-3 9,0 3,3 0,9 -3,3 -9,0 -3,-3" fill="#ffd23f"/></g>`),
+    I(`<path d="M30 52 Q28 98 60 102 Q92 98 90 52 Q76 44 60 46 Q44 44 30 52Z" fill="#8a5a2b"/><path d="M40 46 Q60 30 80 46 Q60 52 40 46Z" fill="#6b4220"/><rect x="40" y="48" width="40" height="6" rx="3" fill="#d4a73a"/><circle cx="60" cy="76" r="12" fill="#e8c46a"/><circle cx="60" cy="76" r="8" fill="none" stroke="#a67c1f" stroke-width="2"/>`)
+  ]
+};
+
+document.getElementById("defs").innerHTML = DEFS + DEFS2;
+
+const EXPLAIN = [
+  {
+    rule: "(x<sup>n</sup>)′ = n·x<sup>n−1</sup>,&nbsp; (kx)′ = k,&nbsp; (C)′ = 0",
+    steps: ["Беремо похідну кожного доданка окремо: (x<sup>3</sup>)′ = 3x<sup>2</sup>, (−4x)′ = −4, (7)′ = 0.",
+            "Отже, f′(x) = 3x<sup>2</sup> − 4.",
+            "Підставляємо x = 2: f′(2) = 3·2<sup>2</sup> − 4 = 12 − 4 = <b>8</b>."],
+    trap: "12 — це лише 3·2<sup>2</sup> (забули відняти 4). 7 — це значення самої функції f(2) = 8 − 8 + 7, а не похідної."
+  },
+  {
+    rule: "(k·x<sup>n</sup>)′ = k·n·x<sup>n−1</sup>; похідна суми дорівнює сумі похідних",
+    steps: ["(5x<sup>2</sup>)′ = 5·2x = 10x.",
+            "(3x)′ = 3.",
+            "(−1)′ = 0 — стала при диференціюванні зникає.",
+            "Разом: f′(x) = <b>10x + 3</b>."],
+    trap: "5x + 3 — забули помножити на показник степеня 2. 10x − 1 — стала −1 не переходить у похідну. 10x<sup>2</sup> + 3 — степінь треба зменшити на 1."
+  },
+  {
+    rule: "(√x)′ = 1 / (2√x);&nbsp; сталий множник виносимо: (k·f)′ = k·f′",
+    steps: ["f′(x) = 2 · 1/(2√x) = 1/√x.",
+            "Підставляємо x = 4: f′(4) = 1/√4 = 1/2 = <b>0,5</b>."],
+    trap: "0,25 — забули множник 2 і порахували лише 1/(2√4). 4 — це значення функції f(4) = 2·√4."
+  },
+  {
+    rule: "Фізичний зміст похідної: швидкість v(t) = s′(t)",
+    steps: ["v(t) = s′(t) = 3t<sup>2</sup> − 6t.",
+            "v(3) = 3·9 − 6·3 = 27 − 18 = <b>9 м/с</b>."],
+    trap: "5 м/с — це s(3) = 27 − 27 + 5, тобто положення тіла, а не швидкість. 27 — врахували лише 3t<sup>2</sup>."
+  },
+  {
+    rule: "У точці мінімуму f′(x) = 0, а похідна змінює знак з «−» на «+»",
+    steps: ["f′(x) = 2x − 6.",
+            "2x − 6 = 0 ⇒ x = 3.",
+            "При x &lt; 3 похідна від’ємна (функція спадає), при x &gt; 3 — додатна (зростає).",
+            "Отже, x = <b>3</b> — точка мінімуму."],
+    trap: "−8 = f(3) — це найменше значення функції, а питали саму точку (x). −3 — помилка зі знаком при розв’язанні 2x − 6 = 0."
+  }
+];
+
+const $ = id => document.getElementById(id);
+const state = { game:null, i:0, score:0, answers:[], picks:[], locked:false };
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  $("quit").hidden = id !== "game";
+  window.scrollTo({top:0});
+}
+
+function buildMenu(){
+  const wrap = $("games");
+  Object.entries(GAMES).forEach(([key,g]) => {
+    const b = document.createElement("button");
+    b.className = "game-card " + g.cls;
+    b.innerHTML = `<span class="gc-art">${SCENES[key]}</span><span class="gc-label">${g.name}</span>`;
+    b.addEventListener("click", () => start(key));
+    wrap.appendChild(b);
+  });
+}
+
+function start(key){
+  Object.assign(state, {game:key, i:0, score:0, answers:[], picks:[], locked:false});
+  document.body.dataset.game = key;
+  $("scene").innerHTML = SCENES[key];
+  renderQuestion();
+  show("game");
+}
+
+function renderHud(){
+  const g = GAMES[state.game], n = state.i + 1, s = state.score;
+  let L = `${g.label} ${n} з 5`, R = "";
+  $("simsPanel").hidden = state.game !== "sims";
+  if(state.game === "sims"){
+    R = `<span class="sims-money">§ ${(1250 + s * 500).toLocaleString("uk-UA")}</span>`;
+    renderSimsPanel();
+  } else if(state.game === "gta"){
+    L = `${g.label} ${n}/5`;
+    let st = ""; for(let k=0;k<5;k++) st += `<span class="${k < s ? 'on':'off'}">★</span>`;
+    R = `<span class="stars" aria-label="Правильних: ${s}">${st}</span><span class="money">$${(s*25000).toLocaleString("en-US")}</span>`;
+  } else if(state.game === "minecraft"){
+    L = `${g.label} ${n}`;
+    let h = ""; for(let k=0;k<5;k++) h += `<span class="heart ${k < s ? 'full':''}"></span>`;
+    R = `<span class="hearts" aria-label="Правильних: ${s}">${h}</span><span class="xp">XP ${s*7}</span>`;
+  } else if(state.game === "fnaf"){
+    const hours = ["12 AM","1 AM","2 AM","3 AM","4 AM","5 AM"];
+    L = `<span class="clock">${hours[state.i]}</span>`;
+    R = `<span>${g.label} ${n}</span>`;
+  } else if(state.game === "dota"){
+    R = `<span class="gold">⛁ ${s*625}</span>`;
+  }
+  $("hudLeft").innerHTML = L;
+  $("hudRight").innerHTML = R;
+  $("progress").innerHTML = [0,1,2,3,4].map(k =>
+    `<i class="${k < state.answers.length ? (state.answers[k] ? 'y':'n') : (k === state.i ? 'cur' : '')}"></i>`).join("");
+}
+
+
+function renderSimsPanel(){
+  const s = state.score, done = state.answers.length, wrong = done - s;
+  const hour = 9 + state.i * 2, clock = `${hour > 12 ? hour - 12 : hour}:00 ${hour >= 12 ? "PM" : "AM"}`;
+  const needs = [
+    ["Логіка", Math.min(100, 20 + s * 16)],
+    ["Розвага", Math.min(100, 55 + done * 8)],
+    ["Енергія", Math.max(15, 95 - done * 14)],
+    ["Настрій", Math.max(10, Math.min(100, 60 + s * 10 - wrong * 15))]
+  ];
+  const col = v => v >= 60 ? "#6bd34a" : v >= 35 ? "#f2c230" : "#e5533d";
+  const last = state.answers[done - 1];
+  const mood = state.locked
+    ? (last ? `<span class="moodlet good">+ Натхненний</span>` : `<span class="moodlet bad">− Розгублений</span>`)
+    : `<span class="moodlet">Думає…</span>`;
+  $("simsPanel").innerHTML = `
+    <div class="sp-top">
+      <span class="sp-clock">${clock}</span>
+      <span class="sp-speed" aria-hidden="true"><i>❚❚</i><i class="on">▶</i><i>▶▶</i><i>▶▶▶</i></span>
+    </div>
+    <div class="sp-needs">${needs.map(([n,v]) => `<div class="need"><span>${n}</span><span class="need-bar"><span style="width:${v}%;background:${col(v)}"></span></span></div>`).join("")}</div>
+    <div class="sp-mood">${mood}</div>`;
+}
+
+function renderQuestion(){
+  const g = GAMES[state.game], q = QUESTIONS[state.i];
+  if(state.game === "sims") $("scene").innerHTML = sceneSims(SIMS_THOUGHTS[state.i]);
+  state.locked = false;
+  renderHud();
+  $("story").textContent = g.stories[state.i];
+  $("formula").innerHTML = q.formula;
+  $("ask").textContent = q.ask;
+  const box = $("opts"); box.innerHTML = "";
+  q.opts.forEach((o,idx) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${LET[idx]}</span><span class="val">${o}</span>`;
+    b.addEventListener("click", () => answer(idx));
+    box.appendChild(b);
+  });
+  $("after").className = "after";
+}
+
+function answer(idx){
+  if(state.locked) return;
+  state.locked = true;
+  const g = GAMES[state.game], q = QUESTIONS[state.i];
+  const ok = idx === q.c;
+  if(ok) state.score++;
+  state.answers.push(ok);
+  state.picks.push(idx);
+  [...$("opts").children].forEach((b,k) => {
+    b.disabled = true;
+    b.classList.add(k === q.c ? "right" : k === idx ? "wrong" : "dim");
+  });
+  $("after").className = "after on " + (ok ? "good" : "badf");
+  $("fbTitle").textContent = ok ? g.ok[state.i] : g.bad[state.i];
+  $("fbExp").innerHTML = (ok ? "" : `Правильно — ${LET[q.c]}. `) + q.exp;
+  $("fbRule").innerHTML = `<span class="tag">Правило</span><span>${EXPLAIN[state.i].rule}</span>`;
+  $("next").textContent = state.i < 4 ? "Далі" : "Мій персонаж";
+  $("next").focus({preventScroll:true});
+  renderHud();
+}
+
+function next(){
+  if(state.i < 4){ state.i++; renderQuestion(); window.scrollTo({top:0}); }
+  else showResult();
+}
+
+function showResult(){
+  const g = GAMES[state.game], s = state.score;
+  const ri = g.results.findIndex(x => s >= x.min), r = g.results[ri];
+  $("resScene").innerHTML = SCENES[state.game];
+  $("resItem").innerHTML = ITEMS[state.game][ri];
+  $("resIntro").textContent = `${g.name} · ${s} з 5 · твій персонаж`;
+  $("resName").textContent = r.name;
+  $("resText").textContent = r.text;
+  $("recap").innerHTML = state.answers.map((a,k) => `<span class="${a?'y':'n'}" title="Завдання ${k+1}">${k+1}</span>`).join("");
+  const wrong = state.answers.map((a,k)=>a?null:k+1).filter(Boolean);
+  $("resTip").textContent = wrong.length ? `Повтори завдання № ${wrong.join(", ")}` : "Без жодної помилки";
+  renderReview();
+  show("result");
+}
+
+function renderReview(){
+  $("review").innerHTML = QUESTIONS.map((q,k) => {
+    const ok = state.answers[k], e = EXPLAIN[k], pick = state.picks[k];
+    return `<details class="rv ${ok ? 'y' : 'n'}" ${ok ? '' : 'open'}>
+      <summary>
+        <span class="rv-num">${k+1}</span>
+        <span class="rv-q"><span class="rv-f">${q.formula}</span><span class="rv-ask">${q.ask}</span></span>
+        <span class="rv-ans">${ok ? `${LET[q.c]} · вірно` : `${LET[pick]} → ${LET[q.c]}`}</span>
+      </summary>
+      <div class="rv-body">
+        <p class="rv-rule"><span class="tag">Правило</span><span>${e.rule}</span></p>
+        <ol class="rv-steps">${e.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+        <p class="rv-trap"><span class="tag">Де найчастіше помиляються</span><span>${e.trap}</span></p>
+      </div>
+    </details>`;
+  }).join("");
+}
+
+function toMenu(){
+  delete document.body.dataset.game;
+  show("menu");
+}
+
+$("next").addEventListener("click", next);
+$("again").addEventListener("click", () => start(state.game));
+$("toMenu").addEventListener("click", toMenu);
+$("quit").addEventListener("click", toMenu);
+$("logo").addEventListener("click", toMenu);
+buildMenu();
+</script>
+</body>
+</html>
